@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06061a">
+<title>Audio Số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;min-height:100%}
+:root{
+  --ink:#eef0ff; --muted:#9aa0c8;
+  --stroke:rgba(255,255,255,.09);
+  --v1:#7c5cff; --v2:#22d3ee; --v3:#ff4ecd; --gold:#ffb648;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+body{
+  background:#06061a;color:var(--ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:200px;overflow-x:hidden;min-height:100dvh;
+}
+
+/* ===== animated aurora background ===== */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 50% -12%, #231a63 0%, rgba(35,26,99,0) 62%),
+    radial-gradient(820px 560px at 108% 8%, #0b3b62 0%, rgba(11,59,98,0) 58%),
+    radial-gradient(760px 520px at -8% 42%, #3a1160 0%, rgba(58,17,96,0) 60%),
+    linear-gradient(180deg,#080826 0%, #06061a 45%, #05040f 100%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(78px);opacity:.5;mix-blend-mode:screen;will-change:transform}
+.o1{width:46vmax;height:46vmax;left:-14vmax;top:-16vmax;background:radial-gradient(circle at 35% 35%, #8b5cff, rgba(139,92,255,0) 66%);animation:drift1 26s var(--ease) infinite alternate}
+.o2{width:40vmax;height:40vmax;right:-14vmax;top:2vmax;background:radial-gradient(circle at 50% 50%, #1fd3e8, rgba(31,211,232,0) 66%);animation:drift2 30s var(--ease) infinite alternate}
+.o3{width:38vmax;height:38vmax;left:22vmax;bottom:-14vmax;background:radial-gradient(circle at 50% 50%, #ff43c8, rgba(255,67,200,0) 66%);animation:drift3 34s var(--ease) infinite alternate}
+.o4{width:26vmax;height:26vmax;left:-8vmax;bottom:8vmax;background:radial-gradient(circle at 50% 50%, #ffb648, rgba(255,182,72,0) 66%);opacity:.28;animation:drift4 24s var(--ease) infinite alternate}
+@keyframes drift1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(12vmax,8vmax,0) scale(1.15)}}
+@keyframes drift2{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-14vmax,12vmax,0) scale(.9)}}
+@keyframes drift3{0%{transform:translate3d(0,0,0) scale(.95)}100%{transform:translate3d(-10vmax,-10vmax,0) scale(1.2)}}
+@keyframes drift4{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(16vmax,-8vmax,0)}}
+.stars{position:absolute;inset:0;opacity:.55;
+  background-image:
+    radial-gradient(1.4px 1.4px at 40px 60px, rgba(255,255,255,.9), transparent 100%),
+    radial-gradient(1.1px 1.1px at 180px 140px, rgba(190,200,255,.75), transparent 100%),
+    radial-gradient(1.6px 1.6px at 300px 40px, rgba(255,255,255,.8), transparent 100%),
+    radial-gradient(1px 1px at 120px 220px, rgba(160,220,255,.75), transparent 100%);
+  background-size:340px 300px;animation:twinkle 7s ease-in-out infinite alternate}
+@keyframes twinkle{0%{opacity:.32}100%{opacity:.7}}
+.grain{position:absolute;inset:-50%;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.4s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-4%)}100%{transform:translate(0,0)}}
+.spot{position:fixed;left:0;top:0;width:620px;height:620px;z-index:-1;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle, rgba(124,92,255,.17), rgba(124,92,255,0) 62%);transition:opacity .6s}
+@media (pointer:fine){.spot{opacity:1}}
+
+/* ===== header ===== */
+header.top{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px) saturate(140%);
+  background:rgba(8,8,30,.6);border-bottom:1px solid rgba(255,255,255,.07);transition:background .3s,box-shadow .3s}
+header.top.scrolled{background:rgba(8,8,30,.84);box-shadow:0 12px 40px rgba(0,0,0,.38)}
+.top-in{display:flex;align-items:center;gap:14px;max-width:1060px;margin:0 auto;padding:0 20px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;letter-spacing:.2px}
+.logo{position:relative;width:30px;height:30px;display:grid;place-items:center}
+.logo::before{content:'';width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--v1),var(--v3));
+  box-shadow:0 0 22px rgba(124,92,255,.9),0 0 44px rgba(255,78,205,.5)}
+.logo::after{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.brand-text{background:linear-gradient(92deg,#fff,#b8a5ff 40%,#6fe3ff 75%,#fff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.search-wrap{position:relative;margin-left:auto;flex:1;max-width:330px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.55}
+.search{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:var(--ink);border-radius:12px;
+  padding:11px 12px 11px 36px;font-size:14px;outline:none;transition:all .25s var(--ease);backdrop-filter:blur(8px)}
+.search::placeholder{color:#8d93bd}
+.search:focus{border-color:rgba(124,92,255,.85);background:rgba(124,92,255,.09);
+  box-shadow:0 0 0 4px rgba(124,92,255,.14),0 8px 30px rgba(124,92,255,.22)}
+.top-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--v1),var(--v2),var(--v3));
+  box-shadow:0 0 12px rgba(124,92,255,.85);transition:width .2s linear}
+
+/* ===== page ===== */
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hero{padding:34px 0 16px}
+.title{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,5vw,38px);margin:0 0 6px;letter-spacing:-.5px;
+  background:linear-gradient(100deg,#ffffff 10%,#c6b5ff 45%,#68e6ff 80%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:13.5px;margin:0}
+
+/* ===== list ===== */
+ol.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.row{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;
+  background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid var(--stroke);border-radius:16px;padding:14px 18px;overflow:hidden;
+  transition:transform .25s var(--ease),border-color .25s,box-shadow .25s,background .25s;
+  backdrop-filter:blur(10px);-webkit-tap-highlight-color:transparent}
+.row::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform .7s var(--ease)}
+.row:hover::after{transform:translateX(120%)}
+.row:hover{transform:translateY(-2px);border-color:rgba(124,92,255,.6);
+  box-shadow:0 14px 36px rgba(76,42,180,.32),inset 0 0 0 1px rgba(124,92,255,.18);
+  background:linear-gradient(135deg,rgba(124,92,255,.14),rgba(34,211,238,.05))}
+.row:active{transform:translateY(0) scale(.995)}
+.row .n{display:flex;align-items:baseline;gap:7px;min-width:132px;white-space:nowrap}
+.row .n .pre{font-family:"Inter",sans-serif;font-weight:500;font-size:12px;letter-spacing:.04em;color:var(--muted);text-transform:none}
+.row .n b{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff,#a9b2e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row .m{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px;font-family:"JetBrains Mono",monospace}
+.row .eq{display:none;align-items:flex-end;gap:2.5px;height:16px;margin-left:4px}
+.row .eq i{display:block;width:3px;height:16px;border-radius:2px;transform-origin:bottom center;
+  background:linear-gradient(180deg,var(--v2),var(--v1));animation:eq .9s ease-in-out infinite}
+.row .eq i:nth-child(1){animation-delay:-.2s}
+.row .eq i:nth-child(2){animation-delay:-.55s}
+.row .eq i:nth-child(3){animation-delay:-.1s}
+.row .eq i:nth-child(4){animation-delay:-.75s}
+@keyframes eq{0%,100%{transform:scaleY(.32)}50%{transform:scaleY(1)}}
+.row.on{border-color:rgba(124,92,255,.8);transform:translateY(-1px);
+  background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(34,211,238,.10));
+  box-shadow:0 0 0 1px rgba(124,92,255,.35),0 16px 44px rgba(94,58,220,.38)}
+.row.on .eq{display:flex}
+.row.on .n .pre{color:#cdd0ff}
+.row.on .n b{background:linear-gradient(180deg,#fff,#8fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row.off{opacity:.32;cursor:not-allowed;filter:grayscale(.4)}
+.row.off:hover{transform:none;border-color:var(--stroke);box-shadow:none;background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02))}
+.badge{padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:11px;background:rgba(255,255,255,.05)}
+.na{font-size:12px;opacity:.8}
+.dur{color:#a9b0da}
+
+/* ===== pager ===== */
+.pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:18px 0}
+.pager.compact{padding:0 0 14px}
+.pg{font:inherit;color:var(--ink);background:rgba(255,255,255,.045);border:1px solid var(--stroke);border-radius:11px;
+  min-width:40px;height:40px;padding:0 12px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);
+  transition:all .2s var(--ease)}
+.pg:hover:not(:disabled){border-color:rgba(124,92,255,.7);background:rgba(124,92,255,.16);
+  box-shadow:0 6px 22px rgba(124,92,255,.28);transform:translateY(-1px)}
+.pg:disabled{opacity:.3;cursor:default}
+.pg.nav{font-size:20px;line-height:1}
+.pg.num{font-family:"JetBrains Mono",monospace;font-size:13px}
+.pg.num.on{background:linear-gradient(135deg,var(--v1),var(--v3));border-color:transparent;color:#fff;font-weight:600;
+  box-shadow:0 8px 26px rgba(124,92,255,.5)}
+.pg-nums{display:flex;gap:6px;flex-wrap:wrap}
+.pg-gap{color:var(--muted);padding:0 2px}
+.pg-info{color:var(--muted);font-size:12.5px;margin:0 2px}
+.pg-info b{color:#dfe4ff}
+.pg-jump-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-left:auto}
+.pg-jump{width:64px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:var(--ink);border-radius:10px;
+  padding:7px 8px;font-size:13px;text-align:center;outline:none;font-family:"JetBrains Mono",monospace}
+.pg-jump:focus{border-color:rgba(124,92,255,.8);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.pg-jump::-webkit-inner-spin-button{opacity:.4}
+
+/* ===== player bar ===== */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(180deg, rgba(12,12,36,.86), rgba(6,6,20,.96));
+  backdrop-filter:blur(22px) saturate(150%);
+  border-top:1px solid rgba(255,255,255,.09);
+  box-shadow:0 -18px 50px rgba(0,0,0,.5);transition:box-shadow .4s}
+body.is-playing .bar{box-shadow:0 -18px 60px rgba(96,58,220,.35)}
+.bar::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--v1),var(--v3),var(--v2),transparent);opacity:.85}
+.bar-in{max-width:1060px;margin:0 auto;padding:12px 20px 14px;display:grid;gap:10px}
+.p-top{display:flex;align-items:center;gap:11px;min-height:24px;flex-wrap:wrap}
+.disc{width:24px;height:24px;border-radius:50%;flex:none;position:relative;
+  background:conic-gradient(from 0deg,#7c5cff,#22d3ee,#ff4ecd,#ffb648,#7c5cff);
+  box-shadow:0 0 14px rgba(124,92,255,.6);animation:spin 4s linear infinite;animation-play-state:paused}
+.disc::after{content:'';position:absolute;inset:7px;border-radius:50%;background:#0b0b22}
+body.is-playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.p-now{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;
+  background:linear-gradient(90deg,#fff,#bfe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-sub{color:var(--muted);font-size:12px}
+.grow{flex:1}
+.sel{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--stroke);border-radius:9px;padding:6px 8px;
+  font-size:12px;outline:none;cursor:pointer;transition:border-color .2s}
+.sel:hover,.sel:focus{border-color:rgba(124,92,255,.7)}
+.sel option{background:#12123a;color:#eef0ff}
+.p-mid{display:flex;align-items:center;gap:12px}
+button.ctl{width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);background:rgba(255,255,255,.05);
+  color:var(--ink);font-size:15px;cursor:pointer;display:grid;place-items:center;flex:none;transition:all .22s var(--ease)}
+button.ctl:hover{background:rgba(124,92,255,.22);border-color:rgba(124,92,255,.7);transform:translateY(-1px)}
+button.play{width:52px;height:52px;border:none;color:#0a0a1e;font-size:19px;position:relative;
+  background:linear-gradient(135deg,#8b6bff,#22d3ee 55%,#ff4ecd);
+  box-shadow:0 10px 30px rgba(124,92,255,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+button.play:hover{transform:scale(1.06);box-shadow:0 14px 38px rgba(124,92,255,.7)}
+button.play.playing::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(124,92,255,.65);
+  animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.85}100%{transform:scale(1.28);opacity:0}}
+input.seek{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;min-width:80px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg, var(--v1), var(--v2) var(--p,0%), rgba(255,255,255,.12) var(--p,0%))}
+input.seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;
+  box-shadow:0 0 0 4px rgba(124,92,255,.35),0 2px 10px rgba(0,0,0,.5);transition:transform .15s}
+input.seek::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input.seek::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 4px rgba(124,92,255,.35)}
+.time{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);min-width:96px;text-align:right}
+.eps{display:flex;gap:6px;flex-wrap:wrap}
+.ep{background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:var(--muted);border-radius:999px;
+  padding:5px 14px;font-size:12px;cursor:pointer;transition:all .2s}
+.ep:hover{border-color:rgba(34,211,238,.6);color:#cfeaff}
+.ep.on{border-color:transparent;color:#0a0a1e;font-weight:600;
+  background:linear-gradient(135deg,#22d3ee,#8b6bff);box-shadow:0 6px 20px rgba(34,211,238,.35)}
+.err{color:#ff6b8a;font-size:12px;min-height:0}
+
+@media (max-width:620px){
+  .top-in{height:60px;padding:0 14px}
+  .wrap{padding:0 14px}
+  .hero{padding:22px 0 14px}
+  .row{padding:12px 14px;gap:10px;border-radius:14px}
+  .row .n{min-width:108px}
+  .row .n .pre{font-size:11px}
+  .row .n b{font-size:19px}
+  .pg-jump-wrap{margin-left:0}
+  .bar-in{padding:10px 14px 12px;gap:8px}
+  .time{display:none}
+  .orb{filter:blur(46px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .orb,.stars,.grain,.disc,.logo::after,.row::after{animation:none}
+  .item{animation:none}
+}
+
+/* ===== now-playing sheet ===== */
+.sheet-wrap{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;
+  pointer-events:none;opacity:0;transition:opacity .28s var(--ease)}
+.sheet-wrap.open{opacity:1;pointer-events:auto}
+.sheet-bg{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 100%, rgba(84,52,200,.35), rgba(3,3,12,.78));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sheet{position:relative;width:min(560px,100%);max-height:92dvh;display:flex;flex-direction:column;
+  border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.10);border-bottom:none;
+  background:linear-gradient(180deg, rgba(21,18,52,.96), rgba(8,8,24,.99));
+  box-shadow:0 -30px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(124,92,255,.18);
+  transform:translateY(102%);transition:transform .34s var(--ease);
+  padding-bottom:env(safe-area-inset-bottom)}
+.sheet::before{content:'';position:absolute;top:-1px;left:12%;right:12%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--v1),var(--v2),var(--v3),transparent);opacity:.95}
+.sheet-wrap.open .sheet{transform:translateY(0)}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 4px;flex:none}
+.sh-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:7px}
+.sh-tag i{width:7px;height:7px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 10px #2ee6a8;display:inline-block;animation:dot 1.6s ease-in-out infinite}
+@keyframes dot{0%,100%{opacity:.35}50%{opacity:1}}
+.sh-x{width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke);background:rgba(255,255,255,.06);
+  color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;flex:none;
+  transition:all .2s var(--ease)}
+.sh-x:hover{background:rgba(255,76,120,.22);border-color:rgba(255,76,120,.7);transform:rotate(90deg)}
+.sh-scroll{overflow-y:auto;padding:0 18px 18px;-webkit-overflow-scrolling:touch}
+.sh-art{position:relative;display:grid;place-items:center;padding:6px 0 10px}
+.sh-glow{position:absolute;width:210px;height:210px;border-radius:50%;filter:blur(46px);opacity:.55;
+  background:conic-gradient(from 0deg,#7c5cff,#22d3ee,#ff4ecd,#ffb648,#7c5cff);animation:spinslow 8s linear infinite}
+@keyframes spinslow{to{transform:rotate(360deg)}}
+.sh-disc{position:relative;width:150px;height:150px;border-radius:50%;
+  background:conic-gradient(from 0deg,#1b1b3a,#2a2a5c,#1b1b3a,#2a2a5c,#1b1b3a);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 20px 50px rgba(0,0,0,.55), inset 0 0 40px rgba(124,92,255,.25);
+  animation:spin 6s linear infinite;animation-play-state:paused;display:grid;place-items:center}
+body.is-playing .sh-disc{animation-play-state:running}
+.sh-disc::before{content:'';position:absolute;inset:12px;border-radius:50%;
+  border:1px dashed rgba(255,255,255,.14)}
+.sh-disc::after{content:'';position:absolute;inset:52px;border-radius:50%;
+  background:conic-gradient(from 0deg,#8b6bff,#22d3ee,#ff4ecd,#ffb648,#8b6bff);
+  box-shadow:0 0 24px rgba(124,92,255,.65)}
+.sh-title{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700;margin:4px 0 4px;text-align:center;letter-spacing:-.01em;
+  background:linear-gradient(90deg,#fff,#bfe9ff 55%,#e6c3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh-sub{text-align:center;color:var(--muted);font-size:12.5px;min-height:18px}
+.sh-seek{margin:16px 0 4px}
+input.seek.big{width:100%;height:7px}
+.sh-times{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);margin-top:7px}
+.sh-ctl{display:flex;align-items:center;justify-content:center;gap:26px;padding:14px 0 6px}
+.sh-ctl button.ctl{width:54px;height:54px;font-size:20px}
+.sh-ctl button.play{width:70px;height:70px;font-size:24px}
+.sh-sec{margin-top:14px}
+.sh-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sh-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12.5px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--stroke);
+  border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .18s var(--ease);white-space:nowrap}
+.chip:hover{border-color:rgba(124,92,255,.7);background:rgba(124,92,255,.16)}
+.chip.on{border-color:transparent;color:#0a0a1e;font-weight:600;
+  background:linear-gradient(135deg,#22d3ee,#8b6bff);box-shadow:0 6px 20px rgba(34,211,238,.32)}
+.chip.now{border-color:rgba(124,92,255,.85);background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(34,211,238,.18));font-weight:600}
+.chip[disabled]{opacity:.3;cursor:default}
+.sh-switch{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.sh-switch::-webkit-scrollbar{display:none}
+.sh-hint{font-size:11.5px;color:rgba(154,160,200,.75);text-align:center;margin-top:16px;line-height:1.5}
+body.sheet-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .sheet-wrap,.sheet,.sh-glow,.sh-disc{transition:none;animation:none}
+}
+
+/* ===== nút đồng bộ ===== */
+.sync-btn{font:inherit;font-size:12px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--stroke);
+  border-radius:999px;padding:6px 13px;cursor:pointer;transition:all .2s var(--ease);margin-left:10px}
+.sync-btn:hover{border-color:rgba(124,92,255,.7);background:rgba(124,92,255,.16)}
+.sync-btn.busy{opacity:.6;cursor:progress}
+.sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="orb o4"></div>
+  <div class="stars"></div>
+  <div class="grain"></div>
+</div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<header class="top" id="hdr">
+  <div class="top-in">
+    <div class="brand"><span class="logo"></span><span class="brand-text">Audio</span></div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>
+      </svg>
+      <input id="q" class="search" placeholder="Tìm số..." inputmode="numeric" autocomplete="off">
+    </div>
+  </div>
+  <div class="top-progress" id="topProgress"></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 class="title">Danh sách Audio Số</h1>
+    <p class="sub"><span id="count"></span><button id="syncBtn" class="sync-btn" type="button">↻ Đồng bộ</button></p>
+  </section>
+
+  <nav class="pager compact" aria-label="Phân trang trên"></nav>
+
+  <ol class="rows" id="list"></ol>
+
+  <nav class="pager" aria-label="Phân trang"></nav>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="p-top">
+      <span class="disc" id="disc" aria-hidden="true"></span>
+      <span class="p-now" id="nowTitle">—</span>
+      <span class="p-sub" id="nowSub"></span>
+      <span class="grow"></span>
+      <select id="speed" class="sel" title="Tốc độ">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="1.75">1.75×</option>
+        <option value="2">2×</option>
+      </select>
+      <select id="sleep" class="sel" title="Hẹn giờ">
+        <option value="">Hẹn giờ: tắt</option>
+        <option value="15">15 phút</option>
+        <option value="30">30 phút</option>
+        <option value="45">45 phút</option>
+        <option value="60">60 phút</option>
+        <option value="end">Hết bài thì dừng</option>
+      </select>
+    </div>
+    <div class="p-mid">
+      <button class="ctl" id="prev" aria-label="Trước">⏮</button>
+      <button class="ctl play" id="pp" aria-label="Phát / dừng">▶</button>
+      <button class="ctl" id="next" aria-label="Sau">⏭</button>
+      <input id="seek" class="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Tua">
+      <span class="time" id="time">0:00 / 0:00</span>
+    </div>
+    <div class="eps" id="eps"></div>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-label="Đang phát">
+    <div class="sh-head">
+      <span class="sh-tag"><i></i> Đang phát</span>
+      <button class="sh-x" id="shClose" aria-label="Đóng">✕</button>
+    </div>
+    <div class="sh-scroll">
+      <div class="sh-art">
+        <div class="sh-glow" aria-hidden="true"></div>
+        <div class="sh-disc" aria-hidden="true"></div>
+      </div>
+      <h2 class="sh-title" id="shTitle">Audio</h2>
+      <div class="sh-sub" id="shSub"></div>
+      <div class="sh-seek">
+        <input id="shSeek" class="seek big" type="range" min="0" max="1000" value="0" step="1" aria-label="Tua">
+        <div class="sh-times"><span id="shCur">0:00</span><span id="shDur">0:00</span></div>
+      </div>
+      <div class="sh-ctl">
+        <button class="ctl" id="shPrev" aria-label="Trước">⏮</button>
+        <button class="ctl play" id="shPP" aria-label="Phát / dừng">▶</button>
+        <button class="ctl" id="shNext" aria-label="Sau">⏭</button>
+      </div>
+      <div class="sh-sec">
+        <div class="sh-label">Chuyển chuyện</div>
+        <div class="sh-switch" id="shSwitch"></div>
+      </div>
+      <div class="sh-sec" id="shEpSec">
+        <div class="sh-label">Tập</div>
+        <div class="sh-chips" id="shEps"></div>
+      </div>
+      <div class="sh-sec">
+        <div class="sh-label">Tốc độ</div>
+        <div class="sh-chips" id="shSpeed"></div>
+      </div>
+      <div class="sh-sec">
+        <div class="sh-label">Hẹn giờ</div>
+        <div class="sh-chips" id="shSleep"></div>
+      </div>
+      <div class="sh-hint">Tắt màn hình vẫn phát tiếp. Bấm ✕ để đóng bảng, nhạc không dừng.</div>
+    </div>
+  </section>
+</div>
+
+<audio id="au" preload="metadata" playsinline></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script>
+(function(){
+  var HLS_BASE = 'https://media.dramaaudio.online/hls/';
+  var SRC_API = 'https://dramaaudio.online/api/public/tracks?limit=200';
+var T = [null,null,["90dea3b0-4ec6-44f2-9397-2fb4f9128242",2179,1],["bad082f3-481d-487a-883e-cc8590400113",2494,1],null,["4d9a9d11-0b12-40ce-97ad-cff2148b067b",1355,1],["6140fec9-e6c4-4d95-bb86-884dbcfe5ec0",2087,1],["dde2be4e-436d-40d8-a628-cb80d026fa85",1534,1],["d10aff85-a04e-43d6-9134-29a24de40476",1885,1],["733308aa-c1ff-4d98-a360-99f2a660a0af",1504,1],["afa09780-c344-41f0-af2f-e20de46d4688",2474,1],["361d7ebd-bab8-4d20-b682-fca70bec0de3",1792,1],["f1529347-dbc2-4308-b5cc-89a8e8c84992",1524,1],["dc5a7abc-81f8-4432-be5f-3b8118efc6bf",1342,1],["b5625184-c5c7-4b5b-be5c-070dc04d8bcf",2638,1],["43e40217-d6d0-452f-b2b8-1cb990b07d89",1157,1],["b079b1f8-f7a2-4892-a9b7-e94627a5be8a",3804,1],["ad66a47b-fcd8-4d03-a5c2-b0a1f608fa59",1549,1],["1906941b-d2fa-4c5b-926b-e2f52659e09a",1324,1],["378c11da-758e-44ce-805b-efb303916751",1433,1],["cc84f809-5392-4732-adb4-0dbde19a96da",2059,1],["a8ceb76e-ba01-4b3e-864b-2dc4f8cb8eb3",2326,1],["26206432-3d1c-4c25-a3f4-04810ae8430d",2210,1],["d78c5ee3-3f64-4baf-8e05-599e0e87e07d",1746,1],["94798d1f-4fe8-4845-aec1-350d5093e79f",2669,1],["8721f2dd-109f-4cf1-917b-1d3ce20e5c52",1478,1],["f44086aa-e9e1-4215-94cf-1d2d809e0f1b",1015,1],["7fceb18c-e3bc-4fe7-9ccd-371e7ccb8622",1814,1],["a4a2c7ed-5236-4030-8eec-00a28f06f01a",1664,1],["513cda0c-616a-4c45-b8c2-8b6a4cf98737",1559,1],["48c4c11c-bd89-4361-b3a6-08b3964e491f",1797,1],["4b67cc10-a3e0-4006-9531-edfc18f1c690",1886,1],["1c87b894-0d42-4d56-bf5c-004de6f696d4",3504,1],["891acd4f-b1f5-4375-ba31-66b6768b314a",7214,1],["660d687f-a360-4b70-b8ec-fbdd4295e407",1744,2],["2e0ed3c7-9af7-44a1-b603-b231dedb757f",1407,2],["b48a2470-b66f-4520-9add-7b56a4aa838f",1652,2],["ddc5e6c7-60a1-4acc-a0cd-e9f7eddb198a",2636,2],["fa22818d-ff71-489e-bd89-bda3e1af9bd0",1388,2],["7e460846-6f85-4708-be10-f70a58751fa7",1464,2],["9e1b0cdc-063a-4a7a-b4be-5f2f4df069ce",1612,2],["ec2f5955-5bb8-4175-8107-30a2945c3501",1434,2],["9f25f17b-2696-4090-a5c5-6c0057eb925a",1750,2],["3b535791-489f-4349-9543-ffb20a340b7f",1681,2],["aeb3e944-aad0-4346-afbb-e43807a9a6af",1983,2],["5019777e-cee7-4b9a-8324-b6b6395615a6",1648,2],["4dd90396-27cf-4093-9b6b-1ea47edad3ed",1542,2],["3cf2d187-4179-4655-a941-bd784c28426e",1757,2],["dbb65e63-16bf-4b6d-924d-9af42bdc722e",2844,2],["de85cff7-6d7c-422f-80af-bbb23457b976",2091,2],["802c921c-6e43-4a53-893d-8f3825a31c10",1585,2],["e8c759e8-0afc-454b-8370-21c60825ae3b",1406,2],["c273862f-01d4-4164-96c2-64a45c8637c1",2001,2],["d9caa84d-5b56-40cf-8267-dfe76505d385",5632,2],["8470d357-a7a7-4975-aa75-b09e12246935",2746,2],["efb6c68f-b222-4e13-8bef-af1d836b7717",1230,2],["167c5574-4382-4f9f-9d9a-e362f677bb3a",1343,2],["6d7b146b-9492-4b25-8dff-dbbbe0712ed0",2611,2],["dd57c218-6db6-442a-8861-77633356abcf",2133,2],["c4c644bd-7729-45f4-8ab3-52a13a5ae1b7",3580,2],["b0af2171-abc7-49b0-8e5a-d59318c48d31",1533,2],["9e7f930b-6ade-4923-bec3-fb60be99f5a1",2926,2],["9599e60f-6b00-4f73-aa2f-6f0c4e17413d",2586,2],["5ca12f31-ee98-4980-bd72-33e6f5a7d650",4301,2],["484e7a80-a803-4f35-b076-f0497ebdaf44",2301,2],["00cbbe4e-b8ad-469c-b640-21e6030cf295",1828,2],["b3d3e0c0-5d37-428e-a745-d4e0d6b928dc",1291,2],["6ac3955c-b0bb-4faa-987f-fa98bb8de595",2127,2],["ae863d50-d89f-4e53-a0ae-fbbe2a379865",3317,2],["2da3112d-286b-40f2-9c27-d0db1d1465de",1690,2],["bfd23552-384f-49f8-884f-f6cc80befea4",852,2],["c2168925-8771-4177-b0b1-68ba6243439b",3503,2],["98c4e5f7-ccaf-4212-8c47-078e65c4fadc",1438,2],["3de77678-1126-413b-af7b-d36d528b86ee",1668,2],["ff8498cf-6b6c-4b4b-8f9a-1543ec6bbcf7",1626,2],["3d839b39-5f71-4118-8a4e-2122d1823559",1511,2],["b33e81d6-18a6-460b-b56e-bc41b847b594",1954,2],["26455ba9-2a8d-4b37-808d-0abd7c826b40",1718,2],["62293fe5-e170-4725-8444-282cce7af582",2305,2],["3c534d7a-c087-48c4-8139-a57ac4e9306f",1962,2],["19e81f2d-812c-46fd-adc4-e42e08eacdc1",2104,2],["862fb448-d4a9-4710-9c0d-f8ca4dff1e75",1795,2],["bcd6cb83-9aef-44b4-9f28-e19b7a9036ee",1756,2],["001e47e5-5dbb-4de0-9437-626abcaca5bd",2363,2],["0f4b3d3d-d15d-4be8-afb8-59c478f05bd7",1588,2],["9e741bf1-edc4-4073-b44e-4881d467769b",1988,2],["80eecf7f-9ee8-47c2-ade6-565a2ea2e602",2382,2],["ddc69fb1-7ccf-4f9c-9f66-742c9a4bad3a",2173,2],["55b409ec-ca97-45df-af26-8e45362d9b18",1909,2],["25efc4ff-9b7f-4ad2-b7eb-2fde5ac3e212",2119,2],["2876cd74-fc2a-4855-ab90-7be8b3af2718",1703,2],["4b95daba-461b-4605-b24b-9717dcd08708",2137,2],["d622bdff-1665-4d4d-a3c1-843ff5dda0ff",4318,2],["06b2db6f-44a8-4681-8d85-69f3eb9efd61",2733,2],["3e5a2829-bab3-45de-87c7-9e26b728d8fd",1966,2],["a09337eb-3a47-4da3-9150-1e7ed64c5c1f",1746,2],["c66dce81-5406-4d4c-8de6-465c8f432b5d",4428,2],["88baaa43-a307-4d2a-b29a-61b24cf1e947",3191,2],["18ed76b2-f793-48d1-905b-ebef6d8f37bb",1134,2],["58a1b56c-a380-4aaa-9a52-a3e13aa4b850",1632,2],["89c0ff0d-f507-42c6-83e5-3ec232741e08",1520,2],["1641f4ce-3521-4c64-825e-dd727b4ece6e",1382,2],["5be8368e-7e5f-4732-9945-4e5f5b26897f",1341,2],["8be2379a-0438-4feb-bf40-705fb0396f2e",1607,2],["51f0161d-e62b-437e-a682-48d78d1e211b",2139,2],["1a898d67-c7f5-4c94-98b8-fef3de0688d4",1809,2],["a5cbc700-5e3a-4eb0-8239-d9a2f3fc5b99",1533,2],["8812a723-6600-479c-9ada-f9e6cebec92f",2682,2],["ff310425-9cc4-4192-82ec-9c61ba947cf5",1918,2],["b10962e9-63ff-4d4a-a8d7-b011d5a2ec45",1874,2],["b7b84f1c-3330-4bee-8718-fc36c9f36a05",1537,2],["128614a2-a931-48d3-9498-0261a5974b50",2501,2],["77e8406d-2241-4d41-b488-362246cd3b63",1995,2],["23869840-f037-44b5-9caa-3ef890878b74",2988,2],["cdd1858a-e417-4f7e-811e-1ceaf4d5697d",1794,2],["d7809af0-94c0-4b91-a4b7-7aa908761d64",2143,2],["e82f412a-0168-4f6e-b85c-142217c250e3",1518,2],["7a16dcdb-c40e-4f6f-8570-115b5b1c05b1",1507,2],["bca497b4-f39d-4ffd-af36-6ba33be524e7",1838,2],["f08681f0-af62-4b4b-80e1-d69b03dfc2f1",1449,2],["74b35bdb-5b74-4cd4-a562-38efdf39d1d2",1141,2],["d93ffbc3-ca78-4f45-83ce-c484eea9cd4d",2064,2],["130bfaee-7953-4ded-b9fa-a21c2e33c169",1504,2],["ee0fb4d8-e344-4686-aba7-1c0440e253a7",1298,2],["cc953e55-4947-442b-892d-269e215ab69d",2374,2],["e1686bfd-ff32-4962-9e60-66fcf9c49d93",2408,2],["a63c445e-8401-40ce-9d85-6a9e0fe31967",4019,2],["41d6408d-ec20-4404-886c-7e9c79a1f3af",1657,2],["782a3371-9ced-4074-a622-fec01325b38e",2918,2],["501bf82b-b5ea-49e1-b8a7-be6280ed41e3",1308,2],["46c84db1-425a-4642-beee-451a25fd4676",1402,2],["43ac66d8-4460-4566-b7af-a7149c68c3ed",1269,2],["0f27910d-86df-48f5-81ea-d0fe98e868e1",1250,2],["466a3818-b5a8-4200-a73a-a9aa1d34115d",1933,2],["a5b8c019-8e40-4a60-b243-213615e30435",1675,2],["cff34eea-c467-4544-8b73-6f7c647690ad",4924,2],["b329680e-3479-41aa-8402-4c19693108f9",1739,2],["e4949f3e-9ca5-42ed-83c5-a9657628d374",1869,2],["4d717fc8-a5f3-43b9-b936-9b20cedcb7f8",1366,2],["d2543e56-a571-480f-b716-2353e32580bc",1488,2],["55bc1604-7b3f-4323-abfc-9731eb8a46b1",1299,2],["9cfab0b6-837b-4fe8-aa01-ea0046d2b79c",1705,2],["b982f6f4-1d8c-43e8-b94d-ac249b01b9a3",2029,2],["42ace6e4-8104-47ba-b5ad-1263d0892cda",1927,2],["97716776-d3d3-4aba-97c7-e67c96f7cbca",1492,2],null,["682683be-9414-4ae1-8c74-dc9a05430ba9",2823,2],["8c8fee85-9c53-43b9-a99f-e6ce121cde47",2101,2],["e73aae0e-785e-40aa-8fc8-13234137b741",2373,2],["3802e398-1b8f-4e1e-a51b-bd100b9d0fcc",2193,2],["28f3dcd9-cb22-477b-b2e5-32196cea66e1",5136,2],["9e8198fb-42c1-438a-b835-bdd8ee47871c",2532,2],["bc19d9bc-e176-448d-b6cc-820179961a3e",2065,2],["ca29bc1c-eed9-48ef-9ecf-cd8c036fc228",1786,2],["6159163e-7eb2-4f7c-9d49-df9bf1e0539f",1800,2],["47d6c56e-fc98-4dca-b8a5-533bc65c96e8",5654,2],["4d556f17-d1a5-4b96-a399-773e30ab37c3",1647,2],["d9f4da43-f1bc-4362-9943-16efd7cd4b1d",1649,2],["eccb6f51-627f-4350-b6de-23d0b1f1de80",2119,2],["5ad459ad-8a19-4314-8c4e-d4fb2885883f",1741,2],["1bf49c54-e150-449f-9eed-e925f778f6e4",4478,2],["6981f524-25be-439d-981f-fec2537c1ea2",1554,2],["0e50bb82-3f21-4a5f-813c-46034aae10de",5163,2],["e46ceaa9-0b5d-4c3d-8df0-8321e85148ef",1430,2],["6a2b60eb-9ad1-4fed-bde2-1b3d6a43731b",1606,2],["f2df9b18-2bdb-48f1-9d87-361a27bff070",5801,2],["ab0fa719-28e2-4a1d-9c34-d9b54767a79a",2009,2],["2c06fec4-1ab5-4524-a8ef-589d8ab3f39d",1601,2],["fcc2a607-e7af-44ad-a258-c47cc22121ac",5600,2],["e6825515-f48b-4b82-b9b5-b4cb6b1d82b5",1681,2],["63bca2ad-0345-464a-994f-1da9accc2832",2582,2],["522a9c26-5f09-476f-a57b-3eb882fc804a",1491,2],["23fee26c-7404-4d22-bad0-ce279a127e69",1646,2],["a4f6a806-b22d-44fc-aae8-956588b1d758",1666,2],["f3ce4841-e2ee-48b9-bd93-4ff29b4293a0",1342,2],["8a53b501-b9a7-4d30-a853-6f4925326ee2",4340,2],["1bd60eca-1133-4dcd-9126-8518ecb414bf",1576,2],["d4561489-9d92-4d20-8bc5-c786f5b8aa84",4845,2],["90af346c-657e-4650-ba3a-944ab726977f",1490,2],["80fe2cc2-3238-4876-aa6b-b8fdd8db1cd4",2301,2],["eaf03ebc-c83a-4695-a8fb-eb1cd8bbdb40",1964,2],["710aaeaf-ed1d-4e7c-9eda-a36f0562d6ed",1900,2],["ee8d695e-f901-41b7-82ee-20424e78ec78",1616,2],["f8b972d6-2f72-4dec-a3e4-c051fe185090",1592,2],["873db53f-f479-4a3f-814f-fa6eb5c9f2d3",3365,2],["77f389ea-6522-40b8-a18f-049270336fca",1574,2],["97c5224e-99dd-4a65-bfcf-0e73d012d8ee",4279,2],["1fb4b73a-01bc-47a6-b4a2-dbbdf455051f",1532,2],["87a029e3-f4f7-496f-b584-5ebc815ee97c",1546,2],["3e18446c-461a-4bd5-872c-943fd70ab7fc",1523,2],["0e1ae38e-eca6-48e0-a65f-08638e2504da",1827,2],["f826b0e7-dc35-4b84-ac92-1eb23f5b43bd",1508,2],["8e36a5e3-0a2b-4b4e-aece-5ce930acd7cb",1502,2],["60e93db2-b7de-4e8e-9671-0eaa12a1e71c",1617,2],["2b1568e6-df67-4347-9029-ca803838e6b7",1532,2],["5f822d4b-696f-42c2-ab12-eb9a715c626e",2701,2],["41507565-58e7-4c57-b3df-65cffb256179",1413,2],["2bbe5967-3dad-4760-8b53-12be28f57326",1717,2],["a24a1c62-2041-4261-ac15-95470831f3b4",2699,2],["6411b3a8-5392-41de-b6a2-a5f988898b32",1522,2],["20e173e0-8eb2-4b85-9e1c-62c5ae84e60e",5063,2],["c4407e12-7c95-46f1-8b12-dca6df5c9a99",1932,2],["97613450-4c49-4fc7-847c-80997860f4f5",1638,2],["a258d1f8-bb52-447a-a79b-1931d94ae358",2103,2],["4de60c02-80e1-4e2b-903a-1130d3a45754",1724,2],["2fde0c7d-c89e-4cd6-9162-e8b59104c8a9",2357,2],["10105b85-e9bc-4973-a441-22ed31dc2bf5",1687,2],null,["ba5cca7d-d2a0-48c1-b523-d68af10abadf",1894,2],["3424f563-05e1-4cee-94d1-db43b75fa192",6375,2],["189e2994-ae80-42d7-a469-305abfb51d08",1774,2],["13a289f7-0bb5-4e91-8a23-7f04ff287b5b",2001,2],["4c327619-fe2f-470a-a134-c37199751edd",1961,2],["5a9fc116-e5a2-4c0c-8731-abdac3891b6a",2252,2],["f28c9d63-8af7-4198-92b1-6e9b9270a75a",1848,2],["7835a130-0d99-4cc9-97a3-6d216ca6a2b9",1751,2],["446372b2-11c2-46d1-b20f-b7e1497a76b2",1957,2],["e642de87-6943-4be9-aaa4-7ba4fb03a33f",1591,2],["f2db7b08-fb74-4ebe-823b-401b0dabc944",2054,2],["89b87722-28b6-4856-b2ba-a985da71cfc5",1968,2],["938e2c49-d24d-4e1e-96bd-587324c4cc47",1618,2],["6542daef-9b42-4a96-b5b3-2a1ecf591b1d",2429,2],["1bcda4a8-3ddd-491b-a4a2-bed235eb8225",2069,2],["06013e4d-9c74-4d9e-b2cc-8d8f23772f00",1587,2],["c42349ff-3a88-4035-868b-7e2f5d252421",1558,2],["fe379ad0-8df4-4509-8fe4-d9c9c3d16820",2699,2],["5b335eeb-f299-42b7-9769-af250052052e",1966,2],["720e21fb-81aa-49c6-81b3-5a9b79fc7596",3166,2],["875ed131-bfb2-4371-bdac-f3fd5cd648b4",2349,2],null,["b4f8439e-b61c-4c63-be57-4d887de06ad3",1535,2],["e97be95d-51d8-47c6-ba05-890494f5dae3",1449,2],["c68fa8d4-b709-48eb-a018-42cc5c1512f7",2124,2],null,["5f59b264-2bcd-49a2-92f2-7c95fe679248",1542,2],["4da7c676-b9bb-4df7-b566-55cad463880e",1568,2],["e7933302-735b-47ab-8951-2fe146bb66ca",1500,2],["9084ba5a-7276-40e3-8b0e-2a39a15d52e4",2065,2],["73452da7-2192-47c1-911b-23454569afec",2187,2],["10d0b7a0-522b-40b1-a5e7-7aac4d7c0b36",2648,2],["63e0e039-c115-4bdb-9101-da0e0decae73",1792,2],["2860c034-7abf-42c2-8d7e-321704811585",1696,2],["8d6f514d-ddaa-4440-8186-3535a44189f5",2043,2],["5d3b9354-eb39-4632-bc56-a918af623cad",1441,2],["ce81731a-c077-4384-a175-89065535dff4",1776,2],["e05563da-e50d-4d2b-89bc-d1a5dd4844ee",1630,2],["19f5a0f6-f574-4d3b-a367-26c998e93a55",1649,2],["7e347c32-998e-4ff6-b5de-f3a6f57a0aab",1662,2],["e2e2bd34-ca9e-46cc-9d3a-c9a35b8e190c",1624,2],["3d47a772-ced0-4a38-88b2-61a47f5a1979",1967,2],["bd69ad17-a37e-4f45-a63e-06edb579f5d0",5970,2],["a3bb6642-b799-450d-a666-e4991cc187a3",1771,2],["19cd4e92-a552-4246-954a-c1388c01837d",2300,2],["f33f4f97-aa14-403e-95c7-6f157a7aa4e4",2763,2],["c256f56a-e3d0-4b06-846d-4f980e27c0cf",1795,2],["7db24af6-e304-4c1e-a8d0-13f86b6ae71c",1416,2],["670fb385-da86-4870-a0ba-fec54429a9c1",1793,2],["dbe78286-74a2-4460-afd3-b3b554b48ada",1652,2],["24e05b5d-6db4-43de-99e9-583e15d4988c",2211,2],["bcb4f59f-d1a9-4193-81ec-027dfe1760dd",1702,2],["1c0fc793-66e3-4f33-a6b7-cc1f4e8d99f5",3979,2],["72522653-8319-48e2-917d-70466bd0c76f",2049,2],["f9b796d9-d56a-493d-b6d5-7115bfaafd2c",1586,2],["5fd8cae0-a63b-48d0-b917-b020e188e51f",2048,2],["d42f9e56-bba8-4024-b360-19c096c32007",3203,2],["43493c6f-3155-4d37-8242-ada5c8deeec4",1675,2],["ae85ed63-e65d-4df2-b3a0-db633953dcad",2173,2],["431e9ab7-a762-4716-969c-1194bef34630",1754,2],["a3ab3bc2-1ce0-4834-817a-22c01267a6de",1518,2],["0b2def98-070e-49c8-9f0a-4931cdf6884e",1892,2],["093e859b-8ec1-48dc-a7ad-f482a3e51474",1495,2],["38d13315-8057-4aab-aa65-6dff152452c8",3413,2],["6ce56ee9-d800-4ca2-87ec-363c30eeddd2",1816,2],["d20acade-da2d-485c-9a7e-4ea15bef06b8",1257,2],["861e4d04-ce76-4d62-9d9a-bd590880ae6d",1819,2],["95726174-46fe-42f3-81be-a3fc2cf66bd9",1882,2],["adc7cac3-9c4e-4d83-9aba-fa6c27c2da30",3618,2],["40fe31da-70f1-4329-921f-7b70e0c53170",1831,2],["93127a8e-081b-4b84-a825-10ba9079e337",1401,2],["54f4346f-04de-411c-b0b4-ba58af78d6ed",1742,2],["14d5b39c-8f55-44b6-97b7-71ef4cab057f",1533,2],null,["df13ad6f-04e4-4e1a-95cd-6018da33d6b8",1831,2],["8fbef6fd-69df-4443-a853-6cd3f4dcb424",2903,2],["3ac79329-edee-4eea-800e-40bca7a740ec",1616,2],["d9b70e86-8798-41d8-923e-4b334c27d68b",1959,2],["9d514ea7-8dd7-40ee-9b4b-2705f0972578",3211,2],["e882661d-98c5-4884-b254-f0b8f8e95543",1217,2],["c5362c80-4d4f-4667-a47b-7b3f89505a9d",2343,2],["3711304b-5f93-427a-9d57-4cbc7332b8b7",1892,2],["cad77185-43fc-438a-99c1-b9517535caeb",4347,2],["c03c7f2d-a986-4496-9b51-dfbdf37347d2",2340,2],["73f37c8b-df69-4804-8801-725d810a660a",1436,2],["0e39e514-3131-4104-b7ca-b3ad71119493",1464,2],["34f4651f-2882-4308-bb35-c9f42916ca84",1699,2],["2e9f68ba-ff23-4784-a96f-35bf58cac183",2472,2],["5fbb8c28-e875-4f74-8843-c336d9bcf428",2685,2],["506a6298-3a8b-4c17-bd70-f54d326acd47",1721,2],["80715d49-31f7-493a-8195-ceef62342d14",2057,2],["1b95096d-abc2-4066-a74b-4e2753ff14d5",2702,2],["6b9a8362-f9f4-44c1-98f4-0fd67a825b97",2301,2],["0d4eaf45-41d5-4049-9177-f9f7702b4b3b",1502,2],["567d6cbb-8b80-4f19-9ace-af3425d9791a",3033,2],["520f90b5-3f06-46f0-8e50-d1a0c8748bb1",4807,2],["f188e634-22c8-4433-9bc8-cc96910b6bd6",2090,2],["753bfe54-02ab-4ccc-a802-6bef176824f0",2177,2],["0c528707-d217-4e0a-9cb8-731cc459785d",1818,2],["1df607b1-eaf2-44bb-92ef-00e736bb7a78",1479,2],["d050663b-7463-4ac3-8c4b-5e99516a49bd",3732,2],["04537327-4358-4c63-85d0-130ff16df1b9",4845,2],["67690237-a00d-4edc-bba7-d1d5da7c146c",1750,2],["5ec51193-4da3-4eb9-b664-b76baf088149",2313,2],["a638b21c-b608-4765-9a9e-43696a6a6514",3921,2],["18dae8ec-186e-456d-b99f-f5fdf3fe108d",1437,2],["d3b2bba2-a676-43ea-aae7-85674b1b4d39",2077,2],["c894b3cc-f853-4a01-ae6f-0d2371cf3037",1570,2],["9508c3aa-2e5b-477a-b5a7-95b0563b3fd3",2726,2],["164084c4-f2ce-4fd7-996a-26ae0abdb05b",2428,2],["d3c39789-7f3c-4ab2-ac30-45576865d7c0",1597,2],["c902a7b2-ee65-4c1d-b6ad-9a7bb6d21b46",1527,2],["9c43f899-021f-405c-9432-b0e818ed8956",2380,2],["dbccbd8e-a5af-480c-932d-c109900996f0",1851,2],["9b637199-cd72-47ef-92e0-6096ec784a28",1534,2],["d0d78c12-c2a7-4e61-b5ba-e709f37d5b53",2611,2],["547ef4b3-1257-4d13-8539-4ea490eee40b",2272,2],["96a19912-a683-4038-8931-85200213ad5d",1574,2],["b50d15e4-a34f-4c97-9e8a-90f665b60597",1607,2],["d9c7cabd-c374-48ca-a01e-31e51222421e",1951,2],["d594b465-1dc6-4deb-968a-c0db761ed833",1608,2],["c188c155-c9e8-430b-881b-4b399d836843",1535,2],null,["ebddbead-9029-42ae-bd18-1ea27ff41734",1596,2],["a79b690c-eb42-4255-b6d6-7244cf736817",2133,2],null,["4b66a582-4455-40f1-bcaa-e3d81993dd33",1812,2],["74b6f0e1-5870-4d61-bc07-7949dafd2b75",3314,2],["4c25a793-8626-40a0-8909-1308f771fa8a",2689,2],["3bce63c7-5923-469c-bde1-b8820a4409de",2265,2],["58368fcd-7a27-467a-9c53-521a9d7afc9d",3275,2],["8b2821a5-e752-4605-b8cd-b7ed7526b28a",1697,2],["5d8edce9-d010-4618-8bb3-5bf9e08d6931",2026,2],["be1a7bbd-3984-46d2-8dd8-63cf1eb7d225",3375,2],["77e11a52-c9a7-4551-b6af-091d4bcf03b8",3050,2],["5fe7f9c4-a828-43db-af56-333c64574667",1747,2],["2f7f8b81-d193-405f-a1e3-941e35c76c31",3094,2],["a35a67bd-14ab-47b2-8e2b-52d3a77bb77a",2424,2],["1a2efe35-4f8b-4937-bed3-96a78439adec",1530,2],["b0ed1ca1-526c-4c98-a25f-8ceec6a87210",1713,2],["052ee2c9-129b-47da-ab48-819a233431a2",2263,2],["2dd5cf37-cb55-4521-a44b-0b1c9ab29789",1467,2],["af68c57a-9189-493d-98c0-e99bfe14d0bc",1760,2],["9fa63546-2a13-4365-bcfc-4825573d5858",2115,2],["09d3a182-d640-4146-b434-8fac04d07df9",2462,2],["544fb560-fa6d-4004-b9a6-d7d0a768e7b5",1880,2],["21abc021-3b29-4415-9bc1-d1ab5a6aade0",2648,2],["0283c89f-e263-4c4f-9b84-7ca6eaded99b",1643,2],["f0dc3948-863b-4ad5-b481-2a75bc8ce9ff",2038,2],["f43acd3a-d2a2-4a14-92c0-4f18d5d77a78",2304,2],["e1a91bae-511f-4d7b-9fc8-b93028135c0c",2170,2],["8f1730de-2c39-4cba-8b20-3165dae8b7d9",2121,2],["9e13b706-3024-41e9-aadd-a7135265246e",1859,2],["0d5091d5-8714-4538-8714-f97856d493c4",2144,2],["e5ccccb6-d673-45d2-aa34-cfa53daae8d1",1229,2],["fc208286-7365-46c7-a849-f4633df8b22a",2002,2],["a012ce95-9f5d-4c3f-899f-4eb74944cca2",1803,2],["4245f3fc-ad56-4ce8-bb3b-5747d7b8ee3c",2440,2],["070afb73-7402-4f0f-999e-9eef84b427a0",3258,2],["ebc4ab1f-9e27-4ad9-846f-fee0c70b14e9",1723,2],["bedba782-a88c-4348-8519-c52ccc4a8b65",2212,2],["95695d71-381d-477a-ac4f-209f4b919978",2083,2],["c37147db-88c5-4573-896d-654d96a98651",1374,2],["7b71b04d-6329-42d2-88e7-6de8e100d9f5",3275,2],["854e629e-c220-48a3-9bff-8c7255a82bc3",1933,2],["4beed06d-fea3-4696-a02e-98f0ba37cc5c",1549,2],["7bde9b90-7b8c-4490-87c8-3b86c2b8366d",1773,2],["f4ac5b0d-627a-4615-9da7-fcfce9a18160",1692,2],["ed249966-ee22-425e-b048-d38b6480a1cc",1848,2],["e2ef68b9-bbbe-4ced-b6c6-d58e6dd0ca35",1440,2],["29c8082d-4383-42db-90cd-f78308e18f86",2296,2],["84bbae02-de1a-46f2-80ef-76c81c2261e7",1474,2],["fefb4dd9-1dca-4b81-87cb-05073053bc6a",1535,2],["f4dbadc9-1ba8-4a2d-ba34-818d114caad8",1692,2],["e3063c82-e6fb-42b1-a817-78d1590bb2d8",1492,2],["7af09d13-8063-4e2e-aff5-14dfa3b6f8cc",1779,2],["179ac639-a79e-4ece-becc-fd09494bad63",1588,2],["84b7615d-2cbb-473d-92f4-6c5c94cf07c5",2569,2],["9cf2dfd4-eca6-453a-8b1b-2f74b4934edd",1739,2],["75ba75cf-1ad5-445c-9062-ff0666aa5da7",1779,2],["db7d30bd-a461-47b1-8d83-6be235b15086",4565,2],["0fd42e01-d591-4f4d-8e7e-c6e613b5f239",3892,2],["21b82420-1734-4e0d-af40-d3939220829d",1775,2],["fbce4d5e-2cfc-4a7d-be88-a441f0aa53b2",1248,2],["a3744589-d0c2-434d-8b93-1540404f737d",4964,2],["3eff51ab-2055-4868-935d-bb42da5ad5f2",1270,2],["3dba0f0e-80e2-46dc-9529-bc0698db7e45",2311,2],["cdf4999d-7bb2-4d9f-af11-83523bc7d786",2572,2],["467617a0-88c4-4fc1-a839-addffddeeac3",1617,2],["b92c86c1-22a0-4bde-89bf-ad651c0df117",1312,2],["5420b08a-f5ca-401a-882f-3561afe8455e",1761,2],["b9003bed-ddbe-454a-af7d-6cf8422b605a",1706,2],["42c0c19d-e968-47c6-a8c0-970bed1cee6f",5708,2],["dc9bd605-8001-442c-a843-242f95dcf9d4",1465,2],["acba2379-5810-4f6a-a572-44725c9340bc",2179,2],["c16ecc33-9c88-4450-8de6-23d4171db7d4",1828,2],["89fa8a35-3fcf-4f8c-8b73-f5b7527864e7",1480,2],["9c9bdbd7-ad15-4259-b63e-4ac0d16e19b6",1748,2],["40917663-7dbd-48d8-b03d-fc89f11345a3",5094,2],["0291c561-1036-46b9-a264-888355a9dcb8",1686,2],["061c30f0-0dad-4f57-9c08-fe8c7a2f3d71",2453,2],["ad8246cb-fc2e-40e9-b402-d7109e4b4336",2689,2],["2346f684-8f7a-4aa7-9596-b19874cfd6ff",1807,2],["093a2914-ad86-4abb-bdbc-7174f9ef9e30",3188,2],["04d452e6-1ca0-4219-af35-405ece05562f",2149,2],["1af8b5ce-1ad9-4ae5-909e-3e7094422c9c",1754,2],["964b095b-e56d-4e0f-ae62-57da7ce16556",3057,2],["f95528c1-8365-41c1-90f2-72dae208897a",1814,2],["227d1d3a-290d-438a-bee0-3c6e908f7d14",1435,2],["456d3f40-4a15-4513-ae7d-e316e332b40a",2081,2],["05e3946c-c1f5-4efe-880e-cb9cc3764a71",2024,2],["a9a5ba78-f100-49b0-978b-8654bcaeafee",1345,2],["f026e45f-e290-419f-a1a7-4d8f88f45283",1690,2],["7c09f594-08a7-4741-ba8c-26285f8d0256",2328,2],["26ec7ca9-34d8-47d9-adc3-c24066ba44cc",1754,2],["d3366c08-83f6-45fe-b902-c1e9e401cbf8",1755,2],["6e99d4f4-a9a0-4784-b48d-a1d1c775867b",1755,2],["8bbb2655-7cb1-47f7-b8a7-dd078b8c7a52",2004,2],["1270be96-9e97-49c8-bba9-9ccc12b8d21d",1445,2],["5f6bccea-8c95-45b1-bbae-34b5eba9c55e",1815,2],["955285db-7934-4542-9b76-f32ff39813a2",3558,2],["d81e5089-db30-4acd-8147-8aab4b6f00db",1937,2],["471a1bb1-771b-4f61-aaf4-85f410948371",5478,2],["3dc9637d-9433-4fa3-b28d-bff7b957bcae",2236,2],["d5f28362-8e39-4205-9fa0-0bb5cff422ac",1658,2],["a41a53e0-5766-4e3f-b4da-ced83779f05b",2597,2],["b2ff2003-7975-4f76-af41-015c40c8d246",4353,2],["d8a47f31-aad9-4a6e-afb9-5847b1670cb2",1911,2],["fa056c08-d186-4619-80ba-f97790d3b69b",1348,2],["cb9e0271-a59c-4573-8f70-07bd226bcba7",1592,2],["43c4c834-a4cd-4121-ace7-a03e3466542a",1777,2],["226a5d0b-b86f-4e78-a3e0-99f4896429e9",2369,2],["9e995909-d226-4584-b9c8-379e8f31a151",1485,2],["5a263734-9bd4-4dfe-98c9-37abb44a74b7",2519,2],["2927cc54-9aa2-4213-a712-af114929f02e",1854,2],["7719747f-104e-467c-ab90-af0c845cd982",3876,2],["f78f449e-c449-480e-b4a0-61ad5f8fa231",1485,2],["53fbf596-d2b8-4f66-a4e5-a56101ebda3a",2104,2],["8a84415a-a873-4824-b064-db99a304e567",3402,1],["2c585cb3-e51a-4026-a82a-a85c01e0391f",3189,2],["4cd59059-7b0b-4409-a4bc-e375a8a6bc1c",4926,2],["153ac01d-eff6-437f-a1fd-4ae914f93ab9",3065,2],["36cf2850-37a8-4704-b262-8faf53d3dd13",1883,2],["93cd3e08-783b-4d94-b4fd-9097adfd485c",1760,2],["16ad08f6-cd6e-4983-ba47-3697b34f5b67",3246,2],["0fdaee08-a7bf-48bc-930e-f447767f5c6a",1503,2],["aa8a5cd1-eb5c-4af1-b0f5-aa9c4461001e",1654,2],["dd4f7b0d-7410-4e1e-b67c-abdf74b513b3",1362,2],["0bcb44c0-81a7-46aa-a793-a96db8c71071",2062,2],["45175318-d49b-49b0-9135-8a0337e3835e",2137,2],["9c3413ff-add6-4486-b941-70634b1c030a",3012,2],["fc9f91e3-70a8-45cb-a7a9-38ad6d37334f",1596,2],["7a080829-4fef-4390-935f-b2689a0d9573",2453,2],["197dba72-357d-4513-b28e-f12bb2920c82",1379,2],["15f7e5af-fd57-49e5-a2b0-c5d9749ced08",3579,2],["cb37d0d6-07cb-474f-b8ce-710edef957f4",1889,2],["214e016e-83bb-42ab-8d07-47dc16c106dc",1820,2],["cd2e64fb-18f6-4fbd-ac86-01285bb46479",1831,2],["3f291bc3-228f-4b71-8241-bb0fcee6e7cd",5700,2],["764a0540-baa2-4fa9-ab6b-4260c2c8d7c8",4932,2],["abdaab3e-2c97-49fa-83d4-227a134573c1",1445,2],["2644888d-6f88-4d91-bbd3-ff44dccdf1af",1482,2],["e17157e1-73b5-44c4-b137-2f3971f2b463",3703,2],["a16d38cf-cd92-4065-8c98-4599a1d78ef6",1652,2],["ae9e7e9f-81d8-44cc-906e-8096ff9df023",1615,2],["65bc3024-91a3-40ec-8f7b-cf5eca2d0203",5055,2],["b63baa30-2847-4e0b-80ec-68a024929c5a",1366,2],["81e0c546-35a1-4c78-b21e-e6be8cbba309",1573,2],["08055719-76c5-4e55-8850-d754d5111083",3297,2],["7a4f4d11-568c-4b0f-8ca0-41838b50046f",3778,2],["2cb7c178-68ba-49ce-8429-5ae84af2da7c",3864,2],["a1229753-08fd-4bc2-8cd1-2e6a003b23cb",1610,2],["6605b32a-5ce4-477e-89ce-37a4f3de8aea",1821,2],["746185cf-fce2-4db5-8701-01e5d9116eed",2428,2],["e309a2d4-b50d-40eb-a516-6c113482012f",2247,2],["33188135-0dcb-42ab-b535-ed58b2de5fd4",2640,2],["00475170-4abd-4e8d-ab16-9012ff3412ea",2107,2],["bffb723b-8557-4eae-b73a-b9ad7c51004d",1629,2],["2dfdc8ee-bdc7-4089-8977-1c0fa87ea695",1570,2],["1089bee9-7739-4902-962f-d0dc82860bfb",1358,2],["7476def5-e72b-4d06-8c55-7be4a3aeb79c",1560,2],["b2ab9b84-9c9f-48d2-ae22-90819771d863",1587,2],["8506d8bf-d897-4119-b73d-bc136ce195df",2146,2],["c81472bb-2301-4a6e-887c-faf1dc3a1ef9",2406,2],["383bb443-6cf1-42fc-94e0-cb1a047c4051",1742,2],["ddaff607-3ed3-497c-bc2d-80dde161c80b",1854,2],["19796b8d-0db5-4ac9-bd5a-ac6041e9d201",1417,2],["1d01dfc8-1249-4fba-93a5-7d7c9793f0a5",1787,2],["e153b22c-a551-4e47-8c3f-a28438fb6c90",1567,2],["8ebfbaa9-75d8-4b60-9262-23f5c7fe64f5",1768,2],["9c77b55d-40e9-4422-a218-1aed10833afa",1587,2],["9cb067ab-dc9a-4970-9470-b77e1fc51b33",1407,2],["8ee24610-e01f-43a9-928d-604ab08344ca",1790,2],["aa35e8b5-4c9e-41a5-9da7-9cd2af5f3893",3781,2],["7863342c-1b0a-4c09-bb4b-3b0c2364a190",2349,2],["99087468-7899-46f2-abc7-2e1ba634b677",1137,2],["fe6de4ec-7842-4391-a365-b801951269c3",1708,2],["52581412-caf9-48b2-9fb5-b18ee8efe573",2895,2],["8f8f94dc-0b75-4241-bfa9-2ed76855a636",1909,2],["be97d9af-9dd8-46f3-b078-3e45abd7b3d5",1719,2],["8faa8d5e-0512-4a2c-a9c6-821c45df81d0",1758,2],["dbae6eb0-9c43-469f-abb9-758b67859487",1623,2],["0d5dd4dc-97ec-4ded-8cf4-3b50fa7b3615",1512,2],["f3717fc0-5755-480f-98e9-aaeb8157b0d5",1669,2],["e995b859-9e24-4df3-bc42-53ed987a58c3",3792,2],["a3844209-c6f4-4dfc-9393-96b551c55bbb",2185,2],["e0c25a3a-edbd-40b5-9e91-337dd7b907a8",3905,2],["fc35561d-903c-4187-82c7-8c048022090b",4369,2],["a092370b-e68a-4c8f-b37b-be96c800736d",1647,2],["a9e03ec7-d704-4bcd-a124-72076f14bb01",4727,2],["f3d76721-a648-4b37-b916-f0e1aaab44f7",4109,2],["8794705d-d317-4e18-a446-da1f4db674cf",3922,2],["e8eff452-8544-4ed6-bc1b-d046e098524a",1743,2],["1060e2e9-073e-4793-851e-af6663323711",4527,2],["7179315d-ecc6-4462-9a3d-fbd587f35210",1542,2],["7394baf3-0750-4576-aa00-993d18c34cf9",1634,2],["2feefe23-ac83-4849-9e83-19ea668a5850",2308,2],["73ce7bf7-d37a-4f44-bdb2-ec8d01fd356a",1744,2],["5cb5f5bf-a244-4cb7-a570-082420bb8e24",1656,2],["410ff3b9-d7eb-40ac-a6e3-ecb4f5501555",3946,2],["08769e14-239a-4819-9c4f-4b622a3f2dc0",5616,2],["609a8531-7384-45c4-abd7-0306a501e441",4508,2],["295e6e9e-26b7-4e73-bace-c94a30a77028",4508,2],["65607988-a504-48f1-a0e7-efb8638feaa6",1746,2],["87adfc5c-2691-4124-98dd-424c6f35687f",1407,2],["b03a35e9-0be6-415f-b7a0-1cfcd9728a4b",1465,2],["6172947e-31e1-4351-ab74-917d24207eba",1874,2],["686ce87e-f384-4385-ba58-839cff8bf0bd",1883,2],null,["51ec74de-0433-4dce-b9ca-50ad646629f0",2034,2],["d8ee5de9-8c3a-4a29-aa50-24a5251b531e",1562,2],["ea329390-b48a-4398-b584-657c250c5f70",1470,2],["5bbf08b9-b647-4ac2-b45f-b5ecacf4e68a",2035,2],["ed8b06e8-891f-4c18-a450-3ed6e23e8f07",1391,2],["da34a736-261b-48e6-8f3b-59919808b6b8",2652,2],["cee1c1b2-ddc5-49b9-8b58-f7e9ef352ef4",2647,2],["f904349c-d6ca-4af2-9819-5af97afe9647",2602,2],["921ae4b7-2a02-4b65-b7fa-19a9989004f5",1840,2],null,["87e93f51-cd7c-4443-8dde-8b9a5da4aff3",1778,2],["3d773f75-f183-4b9d-9dee-8ed85e06ce44",1856,2],["c9a7338d-c254-4702-ab62-af872de6e7c1",2635,2],["e40baf7e-f1e5-4e22-a27c-f5c2f0393389",1535,2],["21c2da06-61e6-4c96-9588-6aa2f21b0581",1912,2],["055a3742-54ec-4084-b56d-72faabeb949d",2280,2],["32ee4a33-6f9d-4228-894e-f4350fe9265d",2319,2],["12635234-4866-4581-abc2-b4d508874d70",2797,2],["f84df9f4-a87c-41ec-9c2a-3985ae5a5aae",2213,2],["86f27a7b-1d27-4fba-9381-b0c0be121919",1938,2],["873a3f61-440e-4575-b8a3-c24ce4537df0",2214,2],["48b7a65c-8112-4c6c-99a1-b22c78155b4b",1916,2],["29e9b3af-2387-47a9-8450-78d3fbbbaa3c",1774,2],["53c3422b-1c62-4b3b-a470-dbe895d4cf6a",2185,2],["2542bc6c-1882-4904-84f8-24be1f6e429d",1694,2],["e7e34b99-3a8a-4a82-9205-9172509b3399",1977,2],["b505200c-0551-48d2-b8ad-da4b7ec1fb03",1835,2],["f0353ae0-8d05-46c9-ae6b-1b5251162050",1842,2],["6539f505-cef1-4af3-ac7b-ed45ca18b228",2351,2],["a821c457-a3fe-4cae-aa6f-4e38a092eef0",4139,2],["888a30e8-09ad-4072-b4cb-d80132ea05cc",2371,2],["ef14da1d-4908-4f2d-a8e5-ad6c3babfde4",2140,2],["cc12275b-5df5-4662-af03-520825fb5b2f",3056,2],["215fa30a-7ee2-4dfd-80d9-a50dd5a93ea1",1718,2],["853bdf5c-8bd3-4fcc-b435-6f500fad1a3a",2265,2],["97f74c93-679d-43e1-8dd7-d16a9fb3a72b",1893,2],["bbd9359a-85e8-4edb-bafa-82e574f34c44",6829,2],["0e4e0e36-59c7-4e04-aa32-56ca13aa37fe",2905,2],null,["20ca7b0a-c5db-4ae5-aa08-a125f9755e58",2013,2],["4d9d5dbd-1fa2-4e11-8851-fa9e1c79c4a6",2366,2],["04f038b0-f612-4696-9d35-01d3bfb5f878",1845,2],null,["cfe81db2-5143-45e1-a7fd-a9cc85a464a3",2067,2],["04c40e1b-84bd-478e-ae95-02284710283e",1515,2],["5cbb476a-0d2b-4c34-8920-ee5159a8dd1c",1814,2],["bae02a14-7cb4-45f9-a816-7df44bc5119c",1812,2],["5bc9038b-e559-4998-ab40-8cadbe14fb0a",3171,2],["12cbeb30-7a5f-4730-a2cd-1cd0ff384b89",2381,2],["394610e9-6c2e-4989-b730-f5ee3076644b",1656,2],["4ef9e349-66cb-4f18-92e4-645c920365a5",2299,2],["32926ca2-4462-4543-b6e1-b1f3e9386196",2495,2],["662e6e60-4508-4bfb-9bc0-a253b580c60e",2621,2],["d846c4ca-bbba-44af-9a8d-e0bb33f64de9",2980,2],["5c697861-2baa-4d13-b342-d5a2b595d9aa",2628,2],["6c14658f-aae4-4fae-95c8-8d405d11fb9c",1948,2],["2316eaeb-e953-41cb-ac32-c5de1ff58ed1",1694,2],["950fee3d-4fd6-4c1a-b226-06a14169a898",2597,2],["203b2906-cb5e-434f-aa84-c2b3d599f935",3201,2],["f741d962-e64b-4ab7-bbd5-f28e3df14aa5",2830,2],["8c40ef20-5ab0-48f7-9ad7-968635e3a728",1865,2],["894acef5-57a0-4159-98e7-ee792efdb609",2843,2],["c2a742fb-d99e-4aba-b78f-1ea660a59c4e",2901,2],["82f1cd97-7f75-45f8-a2a0-4c1bddc9d639",1605,2],["0fe62b12-92df-4cc3-a4ee-ac19d024b51f",1284,2],["fc331e3f-5827-4353-a92e-751506c04699",3309,2],["32425c52-57e2-4659-ae34-cf99ded94c1c",3676,2],["a6abdb0e-255a-4227-b139-b8b96feaa033",3402,2],["98af06fc-b23e-4500-a740-6dcf1b865dfc",2646,2],["fe60dfd4-45ac-426a-9881-834655de2e7d",2229,2],["eec71ae0-14f0-4398-ac45-3d448d73d1f1",2201,2],["b3971aea-eacc-4e0a-a5b8-cccbeb44db47",2947,2],["aa82014b-e797-4a2c-9a54-0eb54c5252a8",2087,2],["69fe8ada-38df-4574-b91f-b454104ef4ca",1600,2],["00ffcc45-78a4-413c-8dea-e3df0126eb10",2405,2],["8e02892f-40d7-4cd9-b8da-31d0992ca510",2811,2],["6eca33d2-3e5e-4a8b-8763-827c92b94c17",1912,2],["cea3240f-b130-44e0-b880-351490989eae",1658,2],["ac64387c-9f1f-41a8-acb1-2b5a408cda83",1765,2],["7838d9f5-16fe-41e6-a3d5-b8d4de8b198b",1817,2],["75fab8cc-b0e5-494e-a0a3-e31a95d164cf",2477,2],["257f1e2d-3515-48f6-83b3-38ca9ac24349",1646,2],["b256d9b4-bc62-4176-8f65-39b4bc0e15b9",2090,2],["f132e43f-d27c-40fc-afc0-ce400e280834",1757,2],["e93a2282-3fd7-4617-b3be-14a803c77656",2704,2],null,["1d9732ab-d1ec-4449-ae5d-c0aa0f475413",2552,2],["e19c8310-80b4-4d79-bca3-94a2a889f145",2044,2],["4a40c1d1-57f3-4230-882c-7a4095e47338",2458,2],["52651e36-a6b7-44a1-b030-e9876ffe762e",1338,2],["0f088ebf-d688-47a5-b308-7c0f08f4d567",2161,2],["a4b3363e-f896-4473-a7c8-047cb939b6d9",2963,2],["96de08f0-94c0-4254-93f1-4b6f964d9215",2451,2],["5ceaeab2-6839-4a21-83e7-a26a50b4167e",4350,2],["0413df4a-5520-45d1-a04b-6aee3e1e4f16",1827,2],["129185c0-88d7-46ec-a327-bc431804643f",7663,2],["c7a199f4-ed82-4200-9fed-7c2a76b67e20",2620,2],["9968a4d3-a557-4d36-9c88-245771a37d1c",6043,2],["0dec3954-5d46-4394-a8e7-44911eacb174",1834,2],["0403c67e-d360-427a-b257-7162861156fb",2563,2],["c19621e3-071f-4a3a-aa8e-c99ecf484774",1991,2],["bccbdf71-4936-4e7f-b971-7ca71e7aceda",1871,2],["256e1370-3e72-4273-8025-43ac81bc3c6c",2161,2],["6cccc0ad-e9e9-4c81-b133-80281d63e441",6298,2],["fdc5f124-d863-4138-ab13-cd6be84f9be3",2093,2],["c7202282-1385-4886-a894-514849e5cf57",1911,2],["e5f29be1-08ae-46db-8d07-691eeb721346",2579,2],["fc52f14e-32de-48d4-b0b5-d76506edfa96",2990,2],["691136ef-5bf3-4059-90ce-76c21d920d6e",2937,2],["4d17663c-3a0e-4dc9-b288-63907275bfd1",1788,2],["00487f34-7efb-485b-8b18-9cc710f8eb4b",1879,2],null,["f5233ebe-b76c-4af7-ab8a-f3830660dafe",3105,2],["670cbcef-7f54-4c12-bf45-214c290f2920",2010,2],["32359e13-fa1f-4d8c-9b5d-f442c6a03d84",2586,2],["9fcee7ac-357e-4d49-a62b-096b012f7c38",1990,2],["4164e752-efc3-4b41-964f-05dcf98a3da2",3419,2],["3fb408c7-b6c4-4a5b-b73c-a6678ad061d7",1858,2],["584290c1-de8a-4dfb-b67b-1ce439b63a56",1679,2],["91831b3e-6c03-4d47-bab3-19117170dfdf",3056,2],["197d1633-c85e-4d94-a7db-4c098fa94a1e",2833,2],["8b7f230b-212c-46ac-a9c5-7c5fca714d3c",1702,2],["3cc57f6f-9315-45a4-9b86-c605e7974bda",3456,2],["c60fd490-d6da-4863-a936-e91ea718ab22",1767,2],["fa7c2099-c710-47ec-a7d3-addaf988d065",3884,2],["e8c6530e-aaf1-4b05-8bdc-b0a7ceef0e32",1739,2],["f6bdae1d-32fb-4a50-9c57-f5725481b071",1481,2],["b22f788c-640b-4a99-a3f0-bd98c9ecf899",1468,2],["1677de67-4329-4f04-8414-6455b7220a6c",1450,2],["0e9019c0-30a9-4cb4-bc7d-4c0ff109b72e",1174,2],["cdf17cd3-0049-415e-a268-610fc2eee5fe",1694,2],["4fa73ffe-9534-4925-a3cc-b35e1d94f7d9",4074,2],["05fe4f9b-466f-48c9-88b1-16d39f2805e1",3135,2],["e44382cd-aee0-4ed9-8e1d-df91f3a18da5",2176,2],["cc9df67e-edb9-47b6-8387-811571f3b5c5",3581,2],null,["9560362b-99df-4bd3-9448-f2f5cd77ce36",1357,2],["f65220ca-b91c-42ba-b4c9-51c4ae2c094b",2739,2],["fa3b1147-07be-4ebe-a99e-a876c105d35c",2655,2],null,["9d2b7445-24af-4f92-939e-94a6677bd812",1496,2],["4ef2d6dd-cee4-4ea4-bb11-a616d14937fd",2594,2],["808bcc35-4b02-4a71-b53a-7ea121435910",2445,2],["182c0942-02cc-4731-baa0-be412c6798c3",1553,2],["b8a740b3-0fd7-4c8b-b213-e9ce167cc04d",1944,2],["cc68f85e-41e5-43d3-8d75-69b8cd5cfd2f",1473,2],["f6eb780f-6d11-434f-998a-0eff26917769",1831,2],["8629aa06-1f95-4fd1-8df7-75d2e6ec8208",1180,2],["36644584-2bf5-45bf-b028-9c8a6833ec3f",1897,2],["b405d15a-1ce7-447f-8095-190ba1203c09",1921,2],["df2cdf51-be9a-457f-bbda-9bcd63124c2f",1804,2],["99ba4b79-78b2-40a8-99fe-69d181a3e4cb",1363,2],null,["70612dd4-25dc-4324-a141-be5ab5b101c1",1321,2],["ee359ab1-2204-4ef5-8063-3d580c161373",1680,2],["258c0003-10c9-4d0c-b996-30af9526f027",1555,2],null,["c86e69ab-8ab6-430e-8c14-2e6845f3b1df",1223,2],["004906da-dce1-4ac9-85e1-ce2456d90874",937,2],["170146d7-8296-4275-abea-6465bfc059f3",3677,2],["bee94e93-fd77-402a-94cc-75a429a63ff3",2139,2],null,["8c1c141b-b05b-41e2-94f0-ddb0ebba795c",2100,2],["2919c144-26f1-4143-a664-11b2235c90db",3670,2],null,["62e80d22-ce18-402c-8727-2468789dccf2",1181,2],["74a055d6-7da4-441d-a3e9-4f2ad8c69039",1496,2],["a800dc8a-e08f-49b9-b9f9-d25e72650aee",1654,1],["5dce4c5c-6fbc-4a3f-a8bb-dabfafa82496",2159,2],["d2fe6da7-d4f8-45f2-8182-443228d875ec",1296,2],["63e2b30a-116e-449c-8ca3-b8940555d3eb",2130,2],["8abd4d01-1c0f-4fd8-b463-e8af6628e26e",1717,2],["9ab965c7-b7fd-4742-ad44-e4e4f192ee10",1482,2],["f4820ced-4af4-430f-8aea-940a2c2ca753",2074,2],["28d819c0-827f-45dd-83fe-3e46a1360300",1895,2],["27cd72e3-ece8-4bbe-b162-8185884710fe",1741,2],["e4eb798e-1612-4f37-ae1e-3b706c895dd3",1644,2],["182b0e2a-4ad3-4b23-9e4a-614c56e7f5f6",1462,2],["180d26e8-615d-497b-b4f5-5a8d00566dcc",1370,2],["72cf22f7-618f-4ac8-a196-ce9d94c10f12",3162,2],["3a952bd4-8c30-4aef-8370-d74223a16f52",2017,2],["411e6e94-dabf-4fb8-9c03-ce0ddfb8b321",1206,2],["7de4057c-3244-40a1-910c-69ac757b34ed",4426,2],null,null,["dfbdd4c5-1a2e-462a-965f-5c3c51e390f6",2411,2],null,null,["a0b610d5-1315-4de8-ad40-ac8467c1daa6",4386,2],["73b61d7e-0e6d-4e34-bc2c-83bcad9c95c4",1631,2],["abcd4f13-9ea0-437d-b6fa-4c76db065a3c",2066,2],["c0777fe8-d5e8-44c6-98d0-8c98fdfa21e0",3222,2],["cbae8b18-5a7d-4f0d-bd74-0818a07cda3f",1749,2],["3788226f-9d6a-41df-8885-49b38a9a29e3",1889,2],null,null,["08865c30-baba-4b1d-9264-2bb0e499bffe",1756,2],["3497af14-2619-4fa9-85fe-57b29bb34da7",3495,2],null,["842ee781-9fdc-4bb3-b3fc-e4d984151553",2689,2],["e2afc58f-183e-4073-a369-a55c8ee28a58",2212,2],["c3f92b3a-2fed-4ead-8606-20e1ce509c3a",3149,2],["f3b71788-2dee-488c-8382-b2a096a96f0d",2697,2],["62f74a0a-8530-4b37-9308-d89b80c99785",1577,2],null,["32219578-a406-41f4-acf0-be3df32f6948",2117,2],["7729a7b6-ee92-4bdf-952b-455eafdebdfe",1267,2],["1fd7875d-9cc7-45b9-9b7d-afdeaa8e7ec1",1672,2],["7c19ac2f-90b5-4a76-84e7-8a060361c5ce",2313,2],null,["21a1d28e-1620-4d41-9338-838b52fe21b2",1937,2],["6de9d6b7-bd44-422c-8038-97aecc677c42",1882,2],["2aa85cc4-ef61-4b1b-a954-0a5722a6988a",2899,2],["b6ab332c-b2e4-4a54-9eff-d2c44a96d75e",1600,2],["bf7f60ea-c969-4e98-953f-acc3ddeed818",1862,2],["d3ad4b66-fdff-4f8b-b9b8-7f979cc369e4",1966,2],["5e903bd2-79dc-4a8d-876a-6c897844909b",1466,2],["350d5490-5f46-4339-b2bd-654b19951916",2335,2],["72a9604b-b916-4b94-b87e-6bcd40ad253a",4458,2],null,["f4f300ca-959c-4401-a98a-5ffca15d8003",2070,2],["f6c2ebf9-3fb0-4b45-91b3-4800c5e913f6",1887,2],null,["bca14afe-6885-4dd4-a712-437f2084ebc8",2166,2],["11446ffc-5e46-4c0c-97cc-31078f3975e5",2082,2],["f48aa3db-f14d-441b-897e-2c823c9c5931",1421,2],["de64e0fb-1f74-45c3-aca6-1edc804afbee",1835,2],["8257c7e7-4fdd-4d69-a1e7-ac6e2df42608",1824,2]];
+  /* bảng gốc theo số của nguồn (có số trống nên nhảy cóc) */
+  var SRC = T;
+  /* nén lại thành danh sách liền mạch 1..N, chỉ giữ số có audio thật */
+  function compactT(){
+    var out = [null];
+    for(var i = 1; i < SRC.length; i++){
+      if(SRC[i]) out.push(SRC[i]);
+    }
+    return out;
+  }
+  T = compactT();
+  function findById(id){
+    if(!id) return 0;
+    for(var i = 1; i < T.length; i++){ if(T[i] && T[i][0] === id) return i; }
+    return 0;
+  }
+  var MAXN = T.length - 1;
+
+  var PAGE_SIZE = 15;
+  function $(s){ return document.querySelector(s); }
+  function all(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  /* danh sách số có audio thật, xếp từ lớn tới bé */
+  var AVAIL = [], IDX = {};
+  function rebuildIndex(){
+    AVAIL = []; IDX = {};
+    for(var n = T.length - 1; n >= 1; n--){
+      if(T[n]){ IDX[n] = AVAIL.length; AVAIL.push(n); }
+    }
+  }
+  rebuildIndex();
+
+  var au = $('#au'), listEl = $('#list'), qEl = $('#q'), countEl = $('#count');
+  var seekEl = $('#seek'), timeEl = $('#time'), nowTitle = $('#nowTitle'), nowSub = $('#nowSub');
+  var epsEl = $('#eps'), errEl = $('#err'), topBar = $('#topProgress'), hdr = $('#hdr');
+
+  var sheetWrap = $('#sheetWrap'), shSeek = $('#shSeek'), shCur = $('#shCur'), shDur = $('#shDur');
+  var shTitle = $('#shTitle'), shSub = $('#shSub'), shPP = $('#shPP'), shPrev = $('#shPrev'), shNext = $('#shNext');
+  var shSpeed = $('#shSpeed'), shEps = $('#shEps'), shEpSec = $('#shEpSec'), shSwitch = $('#shSwitch'), shSleep = $('#shSleep');
+  var syncBtn = $('#syncBtn');
+
+  var cur = 0, curEp = 1, hls = null, sleepTimer = null, sleepAtEnd = false;
+  var page = 1, filtered = [], syncing = false;
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+
+  function fmt(s){
+    s = Math.max(0, Math.floor(s || 0));
+    var m = Math.floor(s / 60), x = s % 60;
+    if(m >= 60){ return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ':' + String(x).padStart(2, '0'); }
+    return m + ':' + String(x).padStart(2, '0');
+  }
+
+  /* ---------- phân trang ---------- */
+  function buildFiltered(){
+    var q = qEl.value.trim();
+    filtered = [];
+    for(var i = 0; i < AVAIL.length; i++){
+      var n = AVAIL[i];
+      if(!q || String(n).indexOf(q) !== -1) filtered.push(n);
+    }
+  }
+  function totalPages(){ return Math.max(1, Math.ceil(filtered.length / PAGE_SIZE)); }
+  function pageOf(n){
+    var i = filtered.indexOf(n);
+    return i < 0 ? 0 : Math.floor(i / PAGE_SIZE) + 1;
+  }
+  function pageNumbers(p, tp){
+    var arr = [];
+    if(tp <= 7){ for(var i = 1; i <= tp; i++) arr.push(i); return arr; }
+    arr.push(1);
+    var start = Math.max(2, p - 1), end = Math.min(tp - 1, p + 1);
+    if(start > 2) arr.push('…');
+    for(var j = start; j <= end; j++) arr.push(j);
+    if(end < tp - 1) arr.push('…');
+    arr.push(tp);
+    return arr;
+  }
+
+  function renderPagers(){
+    var tp = totalPages();
+    var nums = pageNumbers(page, tp), numsHtml = '';
+    for(var i = 0; i < nums.length; i++){
+      var p = nums[i];
+      if(p === '…') numsHtml += '<span class="pg-gap">…</span>';
+      else numsHtml += '<button class="pg num' + (p === page ? ' on' : '') + '" data-pg="' + p + '">' + p + '</button>';
+    }
+    var prevDis = page <= 1 ? ' disabled' : '';
+    var nextDis = page >= tp ? ' disabled' : '';
+    var prevBtn = '<button class="pg nav" data-pg="' + (page - 1) + '"' + prevDis + ' aria-label="Trang trước">‹</button>';
+    var nextBtn = '<button class="pg nav" data-pg="' + (page + 1) + '"' + nextDis + ' aria-label="Trang sau">›</button>';
+    all('.pager').forEach(function(el){
+      if(el.classList.contains('compact')){
+        el.innerHTML = prevBtn +
+          '<span class="pg-info">Trang <b>' + page + '</b> / ' + tp + '</span>' +
+          nextBtn;
+      } else {
+        el.innerHTML = prevBtn +
+          '<div class="pg-nums">' + numsHtml + '</div>' +
+          nextBtn +
+          '<span class="pg-info">Trang <b>' + page + '</b> / ' + tp + '</span>' +
+          '<span class="pg-jump-wrap">Đi tới trang <input class="pg-jump" type="number" min="1" max="' + tp + '" value="' + page + '" inputmode="numeric"></span>';
+      }
+    });
+  }
+
+  function setPage(p, quiet){
+    var tp = totalPages();
+    p = Math.max(1, Math.min(tp, p | 0 || 1));
+    page = p;
+    renderList();
+    renderPagers();
+    if(!quiet){
+      var y = listEl.getBoundingClientRect().top + (window.pageYOffset || 0) - 100;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+  }
+
+  /* ---------- danh sách ---------- */
+  function renderList(){
+    var start = (page - 1) * PAGE_SIZE;
+    var slice = filtered.slice(start, start + PAGE_SIZE);
+    var frag = document.createDocumentFragment();
+    for(var i = 0; i < slice.length; i++){
+      var n = slice[i], t = T[n];
+      var li = document.createElement('li');
+      li.className = 'item';
+      li.style.animationDelay = (i * 24) + 'ms';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'row' + (n === cur ? ' on' : '');
+      b.dataset.n = n;
+      var meta = (t[2] > 1 ? '<span class="badge">' + t[2] + ' tập</span>' : '') + '<span class="dur">' + fmt(t[1]) + '</span>';
+      b.innerHTML = '<span class="n"><span class="pre">Audio Số</span><b>' + n + '</b></span>' +
+        '<span class="eq"><i></i><i></i><i></i><i></i></span>' +
+        '<span class="m">' + meta + '</span>';
+      li.appendChild(b);
+      frag.appendChild(li);
+    }
+    listEl.replaceChildren(frag);
+    paintCount();
+  }
+
+  function paintCount(){
+    var st = (page - 1) * PAGE_SIZE;
+    var cnt = filtered.slice(st, st + PAGE_SIZE).length;
+    countEl.textContent = cnt
+      ? 'Hiển thị ' + (st + 1) + '–' + (st + cnt) + ' / ' + filtered.length + ' mục'
+      : 'Không tìm thấy số nào';
+  }
+
+  function paintRow(){
+    var rows = listEl.querySelectorAll('.row');
+    for(var i = 0; i < rows.length; i++){
+      rows[i].classList.toggle('on', +rows[i].dataset.n === cur);
+    }
+  }
+
+  /* ---------- tập / chuyển chuyện ---------- */
+  function paintEps(){
+    var t = T[cur];
+    var epc = t ? (t[2] || 1) : 1;
+    if(!t || epc < 2){
+      epsEl.innerHTML = '';
+      shEps.innerHTML = '';
+      shEpSec.style.display = 'none';
+      return;
+    }
+    shEpSec.style.display = '';
+    var html = '';
+    for(var i = 1; i <= epc; i++){
+      html += '<button class="ep' + (i === curEp ? ' on' : '') + '" data-ep="' + i + '">Tập ' + i + '</button>';
+    }
+    epsEl.innerHTML = html;
+    var h2 = '';
+    for(var j = 1; j <= epc; j++){
+      h2 += '<button class="chip' + (j === curEp ? ' on' : '') + '" data-ep="' + j + '">Tập ' + j + '</button>';
+    }
+    shEps.innerHTML = h2;
+  }
+
+  function renderSwitch(){
+    if(!cur){ shSwitch.innerHTML = ''; return; }
+    var i = IDX[cur];
+    if(i == null){ shSwitch.innerHTML = ''; return; }
+    var out = '';
+    var from = Math.max(0, i - 2), to = Math.min(AVAIL.length - 1, i + 4);
+    for(var k = from; k <= to; k++){
+      var n = AVAIL[k];
+      out += '<button class="chip' + (n === cur ? ' now' : '') + '" data-go="' + n + '">Số ' + n + '</button>';
+    }
+    shSwitch.innerHTML = out;
+  }
+
+  function paintNow(){
+    var t = T[cur];
+    if(!t){
+      nowTitle.textContent = '—'; nowSub.textContent = '';
+      shTitle.textContent = 'Audio'; shSub.textContent = '';
+      return;
+    }
+    var epc = t[2] || 1;
+    var sub = epc > 1 ? 'Tập ' + curEp + '/' + epc : 'Audio Số';
+    nowTitle.textContent = 'Audio Số ' + cur;
+    nowSub.textContent = epc > 1 ? 'Tập ' + curEp + '/' + epc : '';
+    shTitle.textContent = 'Audio Số ' + cur;
+    shSub.textContent = sub;
+    document.title = 'Audio Số ' + cur;
+    renderSwitch();
+    paintMediaMeta();
+  }
+
+  /* ---------- media session: nghe nền, khoá màn hình ---------- */
+  var ART = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#8b6bff"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#ff4ecd"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="512" height="512" rx="96" fill="#0b0b22"/>' +
+    '<circle cx="256" cy="256" r="150" fill="url(#g)" opacity=".9"/>' +
+    '<circle cx="256" cy="256" r="54" fill="#0b0b22"/></svg>');
+
+  function paintMediaMeta(){
+    if(!('mediaSession' in navigator)) return;
+    try{
+      var t = T[cur];
+      if(!t) return;
+      var epc = t[2] || 1;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'Audio Số ' + cur,
+        artist: epc > 1 ? 'Tập ' + curEp + '/' + epc : 'Audio Số',
+        album: 'Audio Số',
+        artwork: [{ src: ART, sizes: '512x512', type: 'image/svg+xml' }]
+      });
+    }catch(e){}
+  }
+
+  function paintPlaybackState(){
+    if(!('mediaSession' in navigator)) return;
+    try{ navigator.mediaSession.playbackState = au.paused ? 'paused' : 'playing'; }catch(e){}
+  }
+
+  function paintPosition(){
+    if(!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    var d = au.duration;
+    if(!isFinite(d) || d <= 0) return;
+    try{
+      navigator.mediaSession.setPositionState({
+        duration: d,
+        playbackRate: au.playbackRate || 1,
+        position: Math.min(d, au.currentTime || 0)
+      });
+    }catch(e){}
+  }
+
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.setActionHandler('play', function(){ au.play().catch(function(){}); });
+      navigator.mediaSession.setActionHandler('pause', function(){ au.pause(); });
+      navigator.mediaSession.setActionHandler('stop', function(){ au.pause(); });
+      navigator.mediaSession.setActionHandler('seekbackward', function(d){
+        au.currentTime = Math.max(0, au.currentTime - ((d && d.seekOffset) || 10));
+      });
+      navigator.mediaSession.setActionHandler('seekforward', function(d){
+        var lim = isFinite(au.duration) ? au.duration : 1e9;
+        au.currentTime = Math.min(lim, au.currentTime + ((d && d.seekOffset) || 10));
+      });
+      navigator.mediaSession.setActionHandler('seekto', function(d){
+        if(d && typeof d.seekTime === 'number') au.currentTime = d.seekTime;
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', function(){ step(-1); });
+      navigator.mediaSession.setActionHandler('nexttrack', function(){ step(1); });
+    }catch(e){}
+  }
+
+  /* ---------- phát ---------- */
+  function loadSrc(){
+    var t = T[cur];
+    if(!t) return;
+    var url = HLS_BASE + t[0] + '/master.m3u8';
+    if(hls){ hls.destroy(); hls = null; }
+    errEl.textContent = '';
+    if(au.canPlayType('application/vnd.apple.mpegurl')){
+      au.src = url;
+    } else if(window.Hls && Hls.isSupported()){
+      hls = new Hls({ enableWorker: true, backBufferLength: 60 });
+      hls.loadSource(url);
+      hls.attachMedia(au);
+      hls.on(Hls.Events.ERROR, function(_, d){
+        if(d && d.fatal) errEl.textContent = 'Không phát được. Thử lại sau.';
+      });
+    } else {
+      errEl.textContent = 'Trình duyệt không hỗ trợ HLS';
+      return;
+    }
+    au.playbackRate = parseFloat($('#speed').value) || 1;
+  }
+
+  function syncPlayBtn(){
+    var p = !au.paused && !au.ended;
+    var pp = $('#pp');
+    document.body.classList.toggle('is-playing', p);
+    if(pp){ pp.textContent = p ? '⏸' : '▶'; pp.classList.toggle('playing', p); }
+    if(shPP){ shPP.textContent = p ? '⏸' : '▶'; shPP.classList.toggle('playing', p); }
+    paintPlaybackState();
+  }
+
+  function play(n, openPanel){
+    var t = T[n];
+    if(!t) return;
+    if(n === cur){
+      if(au.paused) au.play().catch(function(){});
+      else if(!openPanel) au.pause();
+      if(openPanel) openSheetFn();
+      syncPlayBtn();
+      return;
+    }
+    cur = n; curEp = 1;
+    loadSrc();
+    au.play().catch(function(){});
+    var pg = pageOf(n);
+    if(pg && pg !== page) setPage(pg, true);
+    else paintRow();
+    paintEps(); paintNow(); syncPlayBtn();
+    if(openPanel) openSheetFn();
+  }
+
+  /* danh sách xếp từ lớn → bé: "sau" = số nhỏ hơn, "trước" = số lớn hơn */
+  function step(dir){
+    if(!cur){ play(AVAIL[0], false); return; }
+    var i = IDX[cur];
+    if(i == null) return;
+    var idx = i + dir;
+    if(idx < 0 || idx >= AVAIL.length) return;
+    play(AVAIL[idx], false);
+  }
+
+  /* ---------- bảng phát ---------- */
+  function openSheetFn(){
+    if(!cur) return;
+    renderSwitch();
+    sheetWrap.classList.add('open');
+    sheetWrap.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+  }
+  function closeSheet(){
+    sheetWrap.classList.remove('open');
+    sheetWrap.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('sheet-open');
+  }
+
+  function paintProgress(){
+    var d = au.duration || 0, c = au.currentTime || 0;
+    var pct = d ? Math.min(100, (c / d) * 100) : 0;
+    seekEl.value = Math.round(pct * 10);
+    seekEl.style.setProperty('--p', pct.toFixed(2) + '%');
+    shSeek.value = Math.round(pct * 10);
+    shSeek.style.setProperty('--p', pct.toFixed(2) + '%');
+    timeEl.textContent = fmt(c) + ' / ' + fmt(d);
+    shCur.textContent = fmt(c);
+    shDur.textContent = fmt(d);
+    if(topBar) topBar.style.transform = 'scaleX(' + (pct / 100) + ')';
+    var t = T[cur];
+    if(t && (t[2] || 1) > 1){
+      var epc = t[2] || 1;
+      var seg = d / epc;
+      var ne = Math.min(epc, Math.floor(c / seg) + 1);
+      if(ne !== curEp){ curEp = ne; paintEps(); paintNow(); }
+    }
+  }
+
+  au.addEventListener('timeupdate', function(){ paintProgress(); paintPosition(); });
+  au.addEventListener('loadedmetadata', function(){ paintProgress(); paintNow(); paintPosition(); });
+  au.addEventListener('play', syncPlayBtn);
+  au.addEventListener('pause', syncPlayBtn);
+  au.addEventListener('ended', function(){
+    syncPlayBtn();
+    if(sleepAtEnd){ sleepAtEnd = false; return; }
+    step(1);
+  });
+  au.addEventListener('ratechange', function(){
+    paintPosition();
+    var r = au.playbackRate || 1;
+    all('.chip[data-rate]').forEach(function(c){
+      c.classList.toggle('on', Math.abs(parseFloat(c.dataset.rate) - r) < 0.01);
+    });
+  });
+
+  /* tốc độ */
+  (function(){
+    var h = '';
+    for(var i = 0; i < SPEEDS.length; i++){
+      h += '<button class="chip' + (SPEEDS[i] === 1 ? ' on' : '') + '" data-rate="' + SPEEDS[i] + '">' + SPEEDS[i] + '×</button>';
+    }
+    shSpeed.innerHTML = h;
+  })();
+  shSpeed.addEventListener('click', function(e){
+    var b = e.target.closest('[data-rate]');
+    if(!b) return;
+    au.playbackRate = parseFloat(b.dataset.rate) || 1;
+  });
+  $('#speed').addEventListener('change', function(e){
+    au.playbackRate = parseFloat(e.target.value) || 1;
+    all('.chip[data-rate]').forEach(function(c){
+      c.classList.toggle('on', Math.abs(parseFloat(c.dataset.rate) - au.playbackRate) < 0.01);
+    });
+  });
+
+  /* tua */
+  function doSeek(v){
+    var d = au.duration || 0;
+    if(d) au.currentTime = (v / 1000) * d;
+  }
+  seekEl.addEventListener('input', function(){ doSeek(+seekEl.value); });
+  shSeek.addEventListener('input', function(){ doSeek(+shSeek.value); });
+  seekEl.addEventListener('change', function(){ paintPosition(); });
+  shSeek.addEventListener('change', function(){ paintPosition(); });
+
+  /* hẹn giờ */
+  function setSleep(v){
+    if(sleepTimer){ clearTimeout(sleepTimer); sleepTimer = null; }
+    sleepAtEnd = false;
+    var sel = $('#sleep');
+    if(sel && sel.value !== v) sel.value = v;
+    all('#shSleep .chip').forEach(function(c){ c.classList.toggle('on', c.dataset.sleep === v); });
+    if(v === 'end'){ sleepAtEnd = true; return; }
+    if(v){ sleepTimer = setTimeout(function(){ au.pause(); sleepTimer = null; }, +v * 60000); }
+  }
+  $('#sleep').addEventListener('change', function(e){ setSleep(e.target.value); });
+  (function(){
+    var opts = [['', 'Tắt'], ['15', '15 phút'], ['30', '30 phút'], ['45', '45 phút'], ['60', '60 phút'], ['end', 'Hết bài']];
+    var h = '';
+    for(var i = 0; i < opts.length; i++){
+      h += '<button class="chip' + (opts[i][0] === '' ? ' on' : '') + '" data-sleep="' + opts[i][0] + '">' + opts[i][1] + '</button>';
+    }
+    shSleep.innerHTML = h;
+  })();
+
+  /* ---------- sự kiện ---------- */
+  listEl.addEventListener('click', function(e){
+    var b = e.target.closest('.row');
+    if(!b) return;
+    play(+b.dataset.n, true);
+  });
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-pg]');
+    if(!b || b.disabled) return;
+    setPage(+b.dataset.pg);
+  });
+
+  document.addEventListener('change', function(e){
+    var j = e.target.closest && e.target.closest('.pg-jump');
+    if(!j) return;
+    var v = parseInt(j.value, 10);
+    if(v >= 1) setPage(v);
+  });
+
+  document.querySelector('.bar').addEventListener('click', function(e){
+    if(e.target.closest('button,select,input')) return;
+    if(cur) openSheetFn();
+  });
+
+  function jumpEp(ep){
+    curEp = ep;
+    var t = T[cur];
+    if(!t) return;
+    var d = au.duration;
+    if(d){
+      var seg = d / (t[2] || 1);
+      au.currentTime = (curEp - 1) * seg + 0.05;
+      au.play().catch(function(){});
+    }
+    paintEps(); paintNow();
+  }
+  epsEl.addEventListener('click', function(e){
+    var b = e.target.closest('.ep');
+    if(b) jumpEp(+b.dataset.ep);
+  });
+  shEps.addEventListener('click', function(e){
+    var b = e.target.closest('[data-ep]');
+    if(b) jumpEp(+b.dataset.ep);
+  });
+  shSwitch.addEventListener('click', function(e){
+    var b = e.target.closest('[data-go]');
+    if(b) play(+b.dataset.go, false);
+  });
+  shSleep.addEventListener('click', function(e){
+    var b = e.target.closest('[data-sleep]');
+    if(b) setSleep(b.dataset.sleep);
+  });
+
+  $('#pp').addEventListener('click', function(){
+    if(!cur) return;
+    if(au.paused) au.play().catch(function(){}); else au.pause();
+  });
+  shPP.addEventListener('click', function(){
+    if(!cur) return;
+    if(au.paused) au.play().catch(function(){}); else au.pause();
+  });
+  $('#prev').addEventListener('click', function(){ step(-1); });
+  $('#next').addEventListener('click', function(){ step(1); });
+  shPrev.addEventListener('click', function(){ step(-1); });
+  shNext.addEventListener('click', function(){ step(1); });
+  $('#shClose').addEventListener('click', closeSheet);
+  $('#sheetBg').addEventListener('click', closeSheet);
+
+  qEl.addEventListener('input', function(){
+    buildFiltered();
+    page = 1;
+    renderList();
+    renderPagers();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if(e.key === 'Escape' && sheetWrap.classList.contains('open')){ closeSheet(); return; }
+    if(e.key === ' '){ e.preventDefault(); if(cur){ if(au.paused) au.play().catch(function(){}); else au.pause(); } }
+    else if(e.key === 'ArrowRight'){ au.currentTime = Math.min((au.duration || 0), au.currentTime + 10); }
+    else if(e.key === 'ArrowLeft'){ au.currentTime = Math.max(0, au.currentTime - 10); }
+    else if(e.key === 'PageDown'){ e.preventDefault(); setPage(page + 1); }
+    else if(e.key === 'PageUp'){ e.preventDefault(); setPage(page - 1); }
+  });
+
+  window.addEventListener('scroll', function(){
+    hdr.classList.toggle('scrolled', (window.pageYOffset || 0) > 8);
+  }, { passive: true });
+
+  /* ---------- tự động cập nhật số mới từ nguồn ---------- */
+  function parseNum(title){
+    var m = String(title || '').match(/(\d+)\s*$/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function mergeTracks(tracks){
+    var added = 0;
+    for(var i = 0; i < tracks.length; i++){
+      var tr = tracks[i];
+      if(!tr || !tr.id) continue;
+      if(tr.status && tr.status !== 'ready') continue;
+      var n = parseNum(tr.title);
+      if(!n) continue;
+      if(!SRC[n]){
+        SRC[n] = [tr.id, tr.durationSeconds || 0, tr.episodeCount || 1];
+        added++;
+      } else {
+        if(tr.durationSeconds) SRC[n][1] = tr.durationSeconds;
+        if(tr.episodeCount) SRC[n][2] = tr.episodeCount;
+      }
+    }
+    if(added){
+      var keepId = T[cur] ? T[cur][0] : '';
+      T = compactT();
+      MAXN = T.length - 1;
+      var nc = findById(keepId);
+      if(keepId && nc) cur = nc;
+      rebuildIndex();
+      buildFiltered();
+      renderList();
+      renderPagers();
+      paintEps();
+      paintNow();
+      syncPlayBtn();
+      paintRow();
+    }
+    return added;
+  }
+
+  function getJSON(url){
+    return fetch(url, { cache: 'no-store' }).then(function(r){
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+
+  /* JSONP: không cần CORS, mở file trực tiếp vẫn gọi được nguồn */
+  function jsonp(url, ms){
+    return new Promise(function(resolve, reject){
+      var name = '__sync' + Math.floor(Math.random() * 1e9);
+      var s = document.createElement('script');
+      var done = false;
+      var t = setTimeout(function(){ fail(new Error('timeout')); }, ms || 12000);
+      function cleanup(){
+        clearTimeout(t);
+        try{ delete window[name]; }catch(e){}
+        if(s.parentNode) s.parentNode.removeChild(s);
+      }
+      function fail(e){ if(done) return; done = true; cleanup(); reject(e); }
+      window[name] = function(data){ if(done) return; done = true; cleanup(); resolve(data); };
+      s.onerror = function(){ fail(new Error('net')); };
+      s.src = 'https://json2jsonp.com/?url=' + encodeURIComponent(url) + '&callback=' + name;
+      document.head.appendChild(s);
+    });
+  }
+
+  function fetchTracks(){
+    /* 1) JSONP qua dịch vụ công khai */
+    return jsonp(SRC_API).then(function(d){
+      if(d && d.tracks && d.tracks.length) return d;
+      throw new Error('empty');
+    }).catch(function(){
+      /* 2) thử fetch thẳng / hoặc bản relay */
+      if(/^https?:/.test(location.protocol)){
+        return getJSON('/api/public/tracks?limit=200').catch(function(){ return getJSON(SRC_API); });
+      }
+      return getJSON('https://api.allorigins.win/raw?url=' + encodeURIComponent(SRC_API));
+    }).then(function(d){
+      if(d && d.tracks && d.tracks.length) return d;
+      throw new Error('empty');
+    });
+  }
+
+  var flashTimer = null;
+  function flashCount(msg){
+    if(!countEl) return;
+    countEl.textContent = msg;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function(){ flashTimer = null; paintCount(); }, 2200);
+  }
+
+  function syncNow(manual){
+    if(syncing) return;
+    syncing = true;
+    if(syncBtn) syncBtn.classList.add('busy');
+    var label = syncBtn ? syncBtn.textContent : '';
+    if(syncBtn) syncBtn.textContent = '↻ Đang đồng bộ…';
+
+    fetchTracks().then(function(d){
+      var tracks = (d && d.tracks) || [];
+      var added = mergeTracks(tracks);
+      if(added){
+        flashCount('Đã thêm ' + added + ' số mới');
+      } else if(manual){
+        paintCount();
+      }
+    }).catch(function(){
+      if(manual) flashCount('Không kết nối được nguồn');
+    }).then(function(){
+      syncing = false;
+      if(syncBtn){ syncBtn.classList.remove('busy'); syncBtn.textContent = label || '↻ Đồng bộ'; }
+    });
+  }
+  if(syncBtn) syncBtn.addEventListener('click', function(){ syncNow(true); });
+
+  /* ---------- khởi động ---------- */
+  buildFiltered();
+  renderList();
+  renderPagers();
+  paintEps();
+  paintNow();
+  syncPlayBtn();
+  syncNow(false);
+})();
+
+</script>
+</body>
+</html>
